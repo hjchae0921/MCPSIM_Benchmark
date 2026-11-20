@@ -1,0 +1,14 @@
+{
+  "gmsh_file/01_Heatsink/model.msh": "e063147460a9f08de91cc4fcb49d583a79ac6ea54cadf2ee5c10aab368074cae",
+  "gmsh_file/02_Tensile_specimen/model.msh": "cb7f5921aa9de883e14f3b84145c1d2057a8b61ab93b432e2fa02a370dc490b5",
+  "gmsh_file/03_Rubber_bellow/model.msh": "0ee9f4973ced29798da8caee8f0028583e0cf441015add27c03e7087adae8504",
+  "gmsh_file/04_I_shaped_beam/model.msh": "7dafd370f798c07d194e91c7b7188b7cb659e150b8197cc34f0dd9eece6d5d0f",
+  "gmsh_file/05_busbar/model.msh": "04241b1343afc17a6f038f4f16a2c629e4f427fc79ad7bc8cffc574a5ea4323a",
+  "gmsh_file/06_Piezo_cantilever/model.msh": "ae8e55c39b18383c7b3709362cf6253cca4205769a462572257bfa90c616fd6d",
+  "reference_npz/01_Heatsink/solution.npz": "5c962717a441e10bee5b9b31bb20a816440e596be65c145e672be1abe5e51851",
+  "reference_npz/02_Tensile_specimen/solution.npz": "b81ba1302d5a98c163f1bc7b3fea8c27cb4cef9e53db6bcdd7332f04546e2a60",
+  "reference_npz/03_Rubber_bellow/solution.npz": "408aa2d2762769b565d554f3ac4f770de3444c2058a8f51a9a17abeaea8ebe36",
+  "reference_npz/04_I_shaped_beam/solution.npz": "a55edd9b6fd8eebaa627308e2e53f44797f73400fe44c3d7e48b006ca53ad5dd",
+  "reference_npz/05_busbar/solution.npz": "e3f375f5f0c4fc8774e2437c94f1f2242c44b90618134bc799e94add2c84ea7c",
+  "reference_npz/06_Piezo_cantilever/solution.npz": "189b451d1b0654adef3cab0c24c6867cb0a5f832f02c85b2cf622ce1246f05e3"
+}

@@ -1,0 +1,40 @@
+{
+  "mesh": {
+    "path": "gmsh_file/03_Rubber_bellow/model.msh",
+    "coordinate_unit": "mm",
+    "target_coordinate_unit": "mm",
+    "dim": 3,
+    "regions": {
+      "Collar_Left": {
+        "dim": 2,
+        "tags": [
+          2
+        ]
+      },
+      "Collar_Right": {
+        "dim": 2,
+        "tags": [
+          3
+        ]
+      },
+      "Inner_Wall": {
+        "dim": 2,
+        "tags": [
+          4
+        ]
+      },
+      "Outer_Wall": {
+        "dim": 2,
+        "tags": [
+          5
+        ]
+      },
+      "Rubber": {
+        "dim": 3,
+        "tags": [
+          1
+        ]
+      }
+    }
+  }
+}

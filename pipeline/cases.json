@@ -1,0 +1,97 @@
+{
+  "01_Heatsink": {
+    "mesh": "gmsh_file/01_Heatsink/model.msh",
+    "reference": "reference_npz/01_Heatsink/solution.npz",
+    "reference_fields": [
+      {
+        "name": "temperature",
+        "shape": [],
+        "index": 0
+      }
+    ],
+    "nonlinear": false
+  },
+  "02_Tensile_specimen": {
+    "mesh": "gmsh_file/02_Tensile_specimen/model.msh",
+    "reference": "reference_npz/02_Tensile_specimen/solution.npz",
+    "reference_fields": [
+      {
+        "name": "u",
+        "shape": [
+          3
+        ],
+        "index": 0
+      }
+    ],
+    "nonlinear": false
+  },
+  "03_Rubber_bellow": {
+    "mesh": "gmsh_file/03_Rubber_bellow/model.msh",
+    "reference": "reference_npz/03_Rubber_bellow/solution.npz",
+    "reference_fields": [
+      {
+        "name": "displacement",
+        "shape": [
+          3
+        ],
+        "index": 0
+      }
+    ],
+    "nonlinear": true
+  },
+  "04_I_shaped_beam": {
+    "mesh": "gmsh_file/04_I_shaped_beam/model.msh",
+    "reference": "reference_npz/04_I_shaped_beam/solution.npz",
+    "reference_fields": [
+      {
+        "name": "temperature",
+        "shape": [],
+        "index": 0
+      },
+      {
+        "name": "displacement",
+        "shape": [
+          3
+        ],
+        "index": 1
+      }
+    ],
+    "nonlinear": false
+  },
+  "05_busbar": {
+    "mesh": "gmsh_file/05_busbar/model.msh",
+    "reference": "reference_npz/05_busbar/solution.npz",
+    "reference_fields": [
+      {
+        "name": "electric_potential",
+        "shape": [],
+        "index": 0
+      },
+      {
+        "name": "temperature",
+        "shape": [],
+        "index": 1
+      }
+    ],
+    "nonlinear": false
+  },
+  "06_Piezo_cantilever": {
+    "mesh": "gmsh_file/06_Piezo_cantilever/model.msh",
+    "reference": "reference_npz/06_Piezo_cantilever/solution.npz",
+    "reference_fields": [
+      {
+        "name": "displacement",
+        "shape": [
+          3
+        ],
+        "index": 0
+      },
+      {
+        "name": "electric_potential",
+        "shape": [],
+        "index": 1
+      }
+    ],
+    "nonlinear": false
+  }
+}
