@@ -25,6 +25,7 @@ micromamba run -n mcpsim-benchmark python -B pipeline/check.py
 `environment-linux-64.lock`은 기존 FEM 환경의 conda-forge 패키지 URL을 고정한다.
 `requirements-runtime.txt`는 API 라이브러리와 Python 패키지 버전을 고정한다.
 환경 점검은 데이터 해시, 필드 구조, 라이브러리 버전, PETSc/MUMPS를 확인하며 API를 호출하지 않는다.
+FFCx의 사용자 설정 접근 권한도 모델 호출 전에 확인한다. 자식 프로세스의 홈 환경은 실제 Linux 실행 계정에 맞춘다.
 새 PC에서 패키지를 다운로드하여 설치하는 과정은 별도로 확인해야 한다.
 
 ## 키 준비

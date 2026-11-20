@@ -59,6 +59,13 @@ def inspect(root=None, guideline=None, runtime=True):
             measured[name] = importlib.metadata.version(name)
             if measured[name] != expected[name]:
                 raise ValueError('Execution dependency differs from the prepared environment: ' + name)
+        # Access the same user options that JIT compilation reads during Solve.
+        # A configuration permission error must stop before any model call.
+        from ffcx.options import get_options
+        try:
+            get_options()
+        except PermissionError as error:
+            raise ValueError('FFCx cannot read the current user configuration. Correct the process user/home environment before execution.') from error
         from mpi4py import MPI
         from petsc4py import PETSc
         if MPI.COMM_WORLD.size != 1 or not PETSc.Sys.hasExternalPackage('mumps'):

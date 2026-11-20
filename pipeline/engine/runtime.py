@@ -66,7 +66,8 @@ def execute_stage(source, prefix, directory, *, python=None, timeout=1200,
         return json.loads(result_file.read_text())
     prefix_file.write_text(prefix_text)
     write(input_file, inputs)
-    env = dict(os.environ if environment is None else environment)
+    from engine.environment import for_current_user
+    env = for_current_user(environment)
     for key in ("OPENAI_API_KEY", "OPENROUTER_API_KEY", "CODER_API_KEY"):
         env.pop(key, None)
     env.update(OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1",

@@ -13,6 +13,7 @@ import types
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from engine.api import write
+from engine.environment import for_current_user
 
 
 def field_arrays(namespace):
@@ -77,6 +78,7 @@ class Session:
         write(self.home/'session.json',{'home':str(self.home),'sources':[str(Path(p).resolve()) for p in sources]})
         env={**os.environ,'OMP_NUM_THREADS':'1','OPENBLAS_NUM_THREADS':'1','MKL_NUM_THREADS':'1',
              'XDG_CACHE_HOME':str(self.home/'cache'),'PYTHONPATH':str(ROOT)}
+        env=for_current_user(env)
         for key in ('OPENAI_API_KEY','OPENROUTER_API_KEY','CODER_API_KEY'): env.pop(key,None)
         self.log=(self.home/'process.log').open('w')
         (self.home/'ready.json').unlink(missing_ok=True)
