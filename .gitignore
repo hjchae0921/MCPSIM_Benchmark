@@ -1,7 +1,9 @@
 /api_keys/*
 !/api_keys/.gitignore
 !/api_keys/README.md
-/results/*
+/results/**
+!/results/**/
+!/results/**/.gitkeep
 !/results/.gitignore
 /pipeline/.control/
 __pycache__/
