@@ -5,6 +5,8 @@ import importlib.metadata
 import json
 from pathlib import Path
 import sys
+import signal
+import threading
 
 PIPELINE = Path(__file__).resolve().parent
 
@@ -68,6 +70,10 @@ def inspect(root=None, guideline=None, runtime=True):
             raise ValueError('FFCx cannot read the current user configuration. Correct the process user/home environment before execution.') from error
         from mpi4py import MPI
         from petsc4py import PETSc
+        if threading.current_thread() is threading.main_thread():
+            # PETSc installs native signal handlers during import. Keep socket
+            # and child-pipe failures recoverable by Python in the controller.
+            signal.signal(signal.SIGPIPE, signal.SIG_IGN)
         if MPI.COMM_WORLD.size != 1 or not PETSc.Sys.hasExternalPackage('mumps'):
             raise ValueError('The solver needs a serial MPI process and PETSc with MUMPS.')
     return {'status': 'ready', 'cases': checked, 'runtime': measured,
