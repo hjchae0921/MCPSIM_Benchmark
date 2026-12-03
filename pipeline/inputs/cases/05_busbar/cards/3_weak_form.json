@@ -43,21 +43,6 @@
       "symbol": "\\sigma_e"
     },
     {
-      "name": "thermal_conductivity",
-      "regions": [
-        {
-          "name": "Copper_Busbar",
-          "dim": 3,
-          "tags": [
-            1
-          ]
-        }
-      ],
-      "value": 0.4,
-      "unit": "W/(mm K)",
-      "symbol": "k"
-    },
-    {
       "name": "electrical_conductivity",
       "regions": [
         {
@@ -71,6 +56,21 @@
       "value": 584.7953216374269,
       "unit": "S/mm",
       "symbol": "\\sigma_e"
+    },
+    {
+      "name": "thermal_conductivity",
+      "regions": [
+        {
+          "name": "Copper_Busbar",
+          "dim": 3,
+          "tags": [
+            1
+          ]
+        }
+      ],
+      "value": 0.4,
+      "unit": "W/(mm K)",
+      "symbol": "k"
     },
     {
       "name": "thermal_conductivity",

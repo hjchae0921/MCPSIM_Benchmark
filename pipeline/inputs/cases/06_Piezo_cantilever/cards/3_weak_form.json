@@ -159,36 +159,6 @@
       "symbol": "e_{31}"
     },
     {
-      "name": "e33",
-      "regions": [
-        {
-          "name": "Piezo_Bottom",
-          "dim": 3,
-          "tags": [
-            1
-          ]
-        }
-      ],
-      "value": 0.02324031303,
-      "unit": "mC/mm^2",
-      "symbol": "e_{33}"
-    },
-    {
-      "name": "e15",
-      "regions": [
-        {
-          "name": "Piezo_Bottom",
-          "dim": 3,
-          "tags": [
-            1
-          ]
-        }
-      ],
-      "value": 0.0170344828,
-      "unit": "mC/mm^2",
-      "symbol": "e_{15}"
-    },
-    {
       "name": "e31",
       "regions": [
         {
@@ -207,6 +177,21 @@
       "name": "e33",
       "regions": [
         {
+          "name": "Piezo_Bottom",
+          "dim": 3,
+          "tags": [
+            1
+          ]
+        }
+      ],
+      "value": 0.02324031303,
+      "unit": "mC/mm^2",
+      "symbol": "e_{33}"
+    },
+    {
+      "name": "e33",
+      "regions": [
+        {
           "name": "Piezo_Top",
           "dim": 3,
           "tags": [
@@ -217,6 +202,21 @@
       "value": -0.02324031303,
       "unit": "mC/mm^2",
       "symbol": "e_{33}"
+    },
+    {
+      "name": "e15",
+      "regions": [
+        {
+          "name": "Piezo_Bottom",
+          "dim": 3,
+          "tags": [
+            1
+          ]
+        }
+      ],
+      "value": 0.0170344828,
+      "unit": "mC/mm^2",
+      "symbol": "e_{15}"
     },
     {
       "name": "e15",

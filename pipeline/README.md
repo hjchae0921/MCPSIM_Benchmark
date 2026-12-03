@@ -22,7 +22,7 @@ reference 값과 일치 판정은 모델 입력이나 수정 피드백으로 전
 reasoning은 API가 반환한 내용만 기록한다.
 
 `03_Rubber_bellow`는 사용자가 만든 폴더 이름을 유지한 것이며, 메쉬와 reference는 기존 초탄성 rubber_bushing 원본이다.
-12개 케이스의 카드는 Framework의 HITL 흐름으로 얻을 수 있는 형식이다. 형상, 물성, 경계조건 값은 바꾸지 않았고, `03_Rubber_bellow`의 하중 단계 설정은 HITL 카드에 없는 항목이라 제외했다. 하중 단계 없이 풀어도 reference와 허용오차 안에서 일치한다.
+12개 케이스의 카드는 Framework의 HITL 웹 앱에서 단계별 제안을 검토·승인해 만든 카드다. 형상, 물성, 경계조건 값은 바꾸지 않았고, `03_Rubber_bellow`의 하중 단계 설정은 HITL 카드에 없는 항목이라 제외했다. 하중 단계 없이 풀어도 reference와 허용오차 안에서 일치한다.
 reference의 필드 이름·물리량(`quantity`)·순서 메타데이터는 `cases.json`에 두어 reference 폴더에는 NPZ만 남긴다. 온도 정규화는 `quantity`가 `temperature`인 필드에 적용한다.
 기존 좌표 대응 및 오차 허용 기준을 유지한다.
 

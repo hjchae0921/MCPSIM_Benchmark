@@ -27,21 +27,25 @@
     }
   ],
   "solver": {
-    "linear": {
-      "type": "direct",
-      "ksp_type": "preonly",
-      "pc_type": "lu",
-      "factor_solver": "mumps",
-      "rtol": null,
-      "atol": null,
-      "max_iterations": null,
-      "options": [
-        {
-          "name": "ksp_error_if_not_converged",
-          "value": true
-        }
-      ]
-    },
-    "nonlinear": null
+    "linear": null,
+    "nonlinear": {
+      "method": "newtonls",
+      "line_search": "bt",
+      "rtol": 1e-08,
+      "atol": 1e-10,
+      "stol": 1e-12,
+      "max_iterations": 50,
+      "linear_solver": {
+        "type": "direct",
+        "ksp_type": "preonly",
+        "pc_type": "lu",
+        "factor_solver": "mumps",
+        "rtol": null,
+        "atol": null,
+        "max_iterations": null,
+        "options": []
+      },
+      "options": []
+    }
   }
 }
