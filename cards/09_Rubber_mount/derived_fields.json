@@ -21,7 +21,7 @@
     "kind": "scalar",
     "equations": {
       "kinematics_794b610ab8e8": "\\mathbf F=\\mathbf I+\\nabla_0\\mathbf u,\\quad J=\\det\\mathbf F>0",
-      "constitutive_e6c96a21c121": "\\psi=\\frac\\mu2(\\mathbf F:\\mathbf F-3)-\\mu\\ln J+\\frac\\lambda2(\\ln J)^2"
+      "constitutive_215511199b12": "\\psi(\\mathbf F)=\\frac{\\mu}{2}(\\mathbf F:\\mathbf F-3)-\\mu\\ln J+\\frac{\\lambda}{2}(\\ln J)^2"
     }
   },
   {
@@ -30,7 +30,7 @@
     "kind": "tensor",
     "equations": {
       "kinematics_794b610ab8e8": "\\mathbf F=\\mathbf I+\\nabla_0\\mathbf u,\\quad J=\\det\\mathbf F>0",
-      "constitutive_7acd20539734": "\\mathbf P=\\partial\\psi/\\partial\\mathbf F=\\mu(\\mathbf F-\\mathbf F^{-T})+\\lambda\\ln J\\mathbf F^{-T}"
+      "constitutive_e31990a45fd4": "\\mathbf P(\\mathbf F)=\\frac{\\partial\\psi}{\\partial\\mathbf F}=\\mu(\\mathbf F-\\mathbf F^{-T})+\\lambda\\ln J\\,\\mathbf F^{-T}"
     }
   }
 ]

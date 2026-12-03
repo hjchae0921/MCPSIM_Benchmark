@@ -34,7 +34,8 @@
   "formulation": {
     "governing_equations": [
       "-\\nabla_0\\cdot\\mathbf P(\\mathbf F)=\\mathbf B\\quad \\text{in }\\Omega_0",
-      "\\mathbf u=\\bar{\\mathbf u}\\quad \\text{on }\\Gamma_{0,D},\\qquad \\mathbf P\\mathbf N=\\bar{\\mathbf T}\\quad \\text{on }\\Gamma_{0,N}"
+      "\\mathbf u=\\bar{\\mathbf u}\\quad \\text{on }\\Gamma_{0,D},\\qquad \\mathbf P\\mathbf N=\\bar{\\mathbf T}\\quad \\text{on }\\Gamma_{0,N}",
+      "\\mathbf P\\mathbf N=-\\mathbf K_R(\\mathbf u-\\mathbf u_R)\\quad\\text{on }\\Gamma_{0,R}"
     ],
     "weak_form": [
       {
@@ -42,8 +43,8 @@
         "unknown": "\\mathbf u",
         "test_function": "\\mathbf v",
         "type": "nonlinear",
-        "residual": "R(\\mathbf u;\\mathbf v)=\\int_{\\Omega_0}\\mathbf P(\\mathbf F):\\nabla_0\\mathbf v\\,dV-\\int_{\\Omega_0}\\mathbf B\\cdot\\mathbf v\\,dV-\\int_{\\Gamma_{0,N}}\\bar{\\mathbf T}\\cdot\\mathbf v\\,dS=0",
-        "jacobian": "D_{\\mathbf u}R(\\mathbf u;\\delta\\mathbf u,\\mathbf v)=\\left.\\frac{\\mathrm d}{\\mathrm ds}R(\\mathbf u+s\\,\\delta\\mathbf u;\\mathbf v)\\right|_{s=0}=\\int_{\\Omega_0}\\mathbb A(\\mathbf F)[\\nabla_0\\delta\\mathbf u]:\\nabla_0\\mathbf v\\,dV"
+        "residual": "R(\\mathbf u;\\mathbf v)=\\int_{\\Omega_0}\\mathbf P(\\mathbf F):\\nabla_0\\mathbf v\\,dV-\\int_{\\Omega_0}\\mathbf B\\cdot\\mathbf v\\,dV-\\int_{\\Gamma_{0,N}}\\bar{\\mathbf T}\\cdot\\mathbf v\\,dS+\\int_{\\Gamma_{0,R}}[\\mathbf K_R(\\mathbf u-\\mathbf u_R)]\\cdot\\mathbf v\\,dS=0",
+        "jacobian": "D_{\\mathbf u}R(\\mathbf u;\\delta\\mathbf u,\\mathbf v)=\\left.\\frac{\\mathrm d}{\\mathrm ds}R(\\mathbf u+s\\,\\delta\\mathbf u;\\mathbf v)\\right|_{s=0}=\\int_{\\Omega_0}\\mathbb A(\\mathbf F)[\\nabla_0\\delta\\mathbf u]:\\nabla_0\\mathbf v\\,dV+\\int_{\\Gamma_{0,R}}(\\mathbf K_R\\delta\\mathbf u)\\cdot\\mathbf v\\,dS"
       }
     ],
     "kinematics": [
@@ -69,6 +70,16 @@
         "name": "prescribed_nominal_traction",
         "symbol": "\\bar{\\mathbf T}",
         "kind": "neumann"
+      },
+      {
+        "name": "robin_stiffness",
+        "symbol": "\\mathbf K_R",
+        "kind": "robin"
+      },
+      {
+        "name": "robin_reference_displacement",
+        "symbol": "\\mathbf u_R",
+        "kind": "robin"
       }
     ],
     "source_parameters": [

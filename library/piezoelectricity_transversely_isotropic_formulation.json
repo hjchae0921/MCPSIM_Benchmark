@@ -42,7 +42,8 @@
       "-\\nabla\\cdot\\boldsymbol\\sigma=\\mathbf b\\quad \\text{in }\\Omega",
       "\\nabla\\cdot\\mathbf D=\\rho_f\\quad \\text{in }\\Omega",
       "\\mathbf u=\\bar{\\mathbf u}\\quad \\text{on }\\Gamma_{u,D},\\qquad \\boldsymbol\\sigma\\mathbf n=\\bar{\\mathbf t}\\quad \\text{on }\\Gamma_{u,N}",
-      "\\phi=\\bar\\phi\\quad \\text{on }\\Gamma_{\\phi,D},\\qquad \\mathbf D\\cdot\\mathbf n=\\bar d_n\\quad \\text{on }\\Gamma_{\\phi,N}"
+      "\\phi=\\bar\\phi\\quad \\text{on }\\Gamma_{\\phi,D},\\qquad \\mathbf D\\cdot\\mathbf n=\\bar d_n\\quad \\text{on }\\Gamma_{\\phi,N}",
+      "\\boldsymbol\\sigma\\mathbf n=-\\mathbf K_R(\\mathbf u-\\mathbf u_R)\\quad\\text{on }\\Gamma_{u,R}"
     ],
     "weak_form": [
       {
@@ -50,8 +51,8 @@
         "unknown": "\\mathbf u",
         "test_function": "\\mathbf v",
         "type": "linear",
-        "bilinear_form": "a_u((\\mathbf u,\\phi),\\mathbf v)=\\int_\\Omega \\boldsymbol\\varepsilon_V(\\mathbf v)^T\\left(\\mathbf C\\boldsymbol\\varepsilon_V(\\mathbf u)+\\mathbf e^T\\nabla\\phi\\right)\\,dV",
-        "linear_form": "L_u(\\mathbf v)=\\int_\\Omega\\mathbf b\\cdot\\mathbf v\\,dV+\\int_{\\Gamma_{u,N}}\\bar{\\mathbf t}\\cdot\\mathbf v\\,dS"
+        "bilinear_form": "a_u((\\mathbf u,\\phi),\\mathbf v)=\\int_\\Omega \\boldsymbol\\varepsilon_V(\\mathbf v)^T\\left(\\mathbf C\\boldsymbol\\varepsilon_V(\\mathbf u)+\\mathbf e^T\\nabla\\phi\\right)\\,dV+\\int_{\\Gamma_{u,R}}(\\mathbf K_R\\mathbf u)\\cdot\\mathbf v\\,dS",
+        "linear_form": "L_u(\\mathbf v)=\\int_\\Omega\\mathbf b\\cdot\\mathbf v\\,dV+\\int_{\\Gamma_{u,N}}\\bar{\\mathbf t}\\cdot\\mathbf v\\,dS+\\int_{\\Gamma_{u,R}}(\\mathbf K_R\\mathbf u_R)\\cdot\\mathbf v\\,dS"
       },
       {
         "field": "electric_potential",
@@ -122,6 +123,16 @@
         "name": "prescribed_outward_electric_displacement",
         "symbol": "\\bar d_n",
         "kind": "neumann"
+      },
+      {
+        "name": "robin_stiffness",
+        "symbol": "\\mathbf K_R",
+        "kind": "robin"
+      },
+      {
+        "name": "robin_reference_displacement",
+        "symbol": "\\mathbf u_R",
+        "kind": "robin"
       }
     ],
     "source_parameters": [

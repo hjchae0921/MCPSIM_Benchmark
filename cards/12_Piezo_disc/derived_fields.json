@@ -24,7 +24,8 @@
       "kinematics_e7304d8d64a1": "\\varepsilon_V=[\\varepsilon_{xx},\\varepsilon_{yy},\\varepsilon_{zz},2\\varepsilon_{yz},2\\varepsilon_{xz},2\\varepsilon_{xy}]^T",
       "constitutive_9a6d41508d09": "\\sigma_V=\\mathbf C\\varepsilon_V-\\mathbf e^T\\mathbf E,\\quad\\mathbf D=\\mathbf e\\varepsilon_V+\\kappa\\mathbf E",
       "constitutive_6159621af63f": "\\mathbf C=\\begin{bmatrix}c_{11}&c_{12}&c_{13}&0&0&0\\\\c_{12}&c_{11}&c_{13}&0&0&0\\\\c_{13}&c_{13}&c_{33}&0&0&0\\\\0&0&0&c_{44}&0&0\\\\0&0&0&0&c_{44}&0\\\\0&0&0&0&0&(c_{11}-c_{12})/2\\end{bmatrix}",
-      "constitutive_b332e0b4b377": "\\mathbf e=\\begin{bmatrix}0&0&0&0&e_{15}&0\\\\0&0&0&e_{15}&0&0\\\\e_{31}&e_{31}&e_{33}&0&0&0\\end{bmatrix},\\quad\\boldsymbol\\kappa=\\kappa\\mathbf I"
+      "constitutive_b332e0b4b377": "\\mathbf e=\\begin{bmatrix}0&0&0&0&e_{15}&0\\\\0&0&0&e_{15}&0&0\\\\e_{31}&e_{31}&e_{33}&0&0&0\\end{bmatrix},\\quad\\boldsymbol\\kappa=\\kappa\\mathbf I",
+      "constitutive_332c45bcc6ca": "\\boldsymbol\\sigma_V=[\\sigma_{xx},\\sigma_{yy},\\sigma_{zz},\\sigma_{yz},\\sigma_{xz},\\sigma_{xy}]^T"
     }
   },
   {
