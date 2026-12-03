@@ -70,9 +70,7 @@
     "constitutive": [
       "\\mathbf J=\\sigma_e\\mathbf E=-\\sigma_e\\nabla\\phi",
       "\\mathbf q=-k\\nabla T",
-      "Q_J=\\mathbf J\\cdot\\mathbf E=\\sigma_e\\nabla\\phi\\cdot\\nabla\\phi",
-      "\\nabla\\cdot\\mathbf J=0,\\qquad\\nabla\\cdot\\mathbf q=Q_J+Q",
-      "\\mathbf J\\cdot\\mathbf n|_{\\Gamma_{\\phi,N}}=\\bar j,\\qquad\\mathbf q\\cdot\\mathbf n|_{\\Gamma_{T,N}}=\\bar q,\\qquad\\mathbf q\\cdot\\mathbf n|_{\\Gamma_{T,R}}=h(T-T_\\infty)"
+      "Q_J=\\mathbf J\\cdot\\mathbf E=\\sigma_e\\nabla\\phi\\cdot\\nabla\\phi"
     ],
     "constitutive_parameters": [
       {
