@@ -1,0 +1,21 @@
+[
+  {
+    "name": "strain",
+    "label": "미소변형률",
+    "kind": "tensor",
+    "equations": {
+      "kinematics_8b301b3bc7a3": "\\boldsymbol{\\varepsilon}(\\mathbf{u})=\\frac{1}{2}\\left(\\nabla\\mathbf{u}+\\nabla\\mathbf{u}^{T}\\right)"
+    }
+  },
+  {
+    "name": "stress",
+    "label": "응력",
+    "kind": "tensor",
+    "equations": {
+      "kinematics_8b301b3bc7a3": "\\boldsymbol{\\varepsilon}(\\mathbf{u})=\\frac{1}{2}\\left(\\nabla\\mathbf{u}+\\nabla\\mathbf{u}^{T}\\right)",
+      "constitutive_cdf89f2d1e63": "\\boldsymbol{\\sigma}(\\mathbf{u})=\\mathbb{C}:\\boldsymbol{\\varepsilon}(\\mathbf{u})",
+      "constitutive_bae25bc24732": "\\mathbb{C}:\\boldsymbol{\\varepsilon}=\\lambda\\,\\operatorname{tr}(\\boldsymbol{\\varepsilon})\\mathbf{I}+2\\mu\\boldsymbol{\\varepsilon}",
+      "constitutive_9dd9a537683a": "\\lambda=\\frac{E\\nu}{(1+\\nu)(1-2\\nu)},\\qquad \\mu=\\frac{E}{2(1+\\nu)}"
+    }
+  }
+]

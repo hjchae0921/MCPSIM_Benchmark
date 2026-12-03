@@ -1,0 +1,37 @@
+[
+  {
+    "name": "strain",
+    "label": "전체 미소변형률",
+    "kind": "tensor",
+    "equations": {
+      "kinematics_c748da232951": "\\boldsymbol{\\varepsilon}(\\boldsymbol{u})=\\operatorname{sym}\\nabla\\boldsymbol{u}=\\frac{1}{2}\\left(\\nabla\\boldsymbol{u}+\\nabla\\boldsymbol{u}^{T}\\right)"
+    }
+  },
+  {
+    "name": "thermal_strain",
+    "label": "열변형률",
+    "kind": "tensor",
+    "equations": {
+      "constitutive_b74b46b48479": "\\boldsymbol{\\varepsilon}^{\\mathrm{th}}=\\alpha\\left(t-t_0\\right)\\mathbf{I}"
+    }
+  },
+  {
+    "name": "stress",
+    "label": "응력",
+    "kind": "tensor",
+    "equations": {
+      "kinematics_c748da232951": "\\boldsymbol{\\varepsilon}(\\boldsymbol{u})=\\operatorname{sym}\\nabla\\boldsymbol{u}=\\frac{1}{2}\\left(\\nabla\\boldsymbol{u}+\\nabla\\boldsymbol{u}^{T}\\right)",
+      "constitutive_b74b46b48479": "\\boldsymbol{\\varepsilon}^{\\mathrm{th}}=\\alpha\\left(t-t_0\\right)\\mathbf{I}",
+      "constitutive_4a72b6daa64c": "\\boldsymbol{\\sigma}=\\mathbb{C}:\\left(\\boldsymbol{\\varepsilon}(\\boldsymbol{u})-\\boldsymbol{\\varepsilon}^{\\mathrm{th}}\\right)",
+      "constitutive_cd724909b24c": "\\mathbb{C}=\\lambda\\,\\mathbf{I}\\otimes\\mathbf{I}+2\\mu\\,\\mathbb{I}_{\\mathrm{sym}},\\qquad \\lambda=\\frac{E\\nu}{(1+\\nu)(1-2\\nu)},\\qquad \\mu=\\frac{E}{2(1+\\nu)}"
+    }
+  },
+  {
+    "name": "heat_flux",
+    "label": "열유속",
+    "kind": "vector",
+    "equations": {
+      "constitutive_4128bc6657c1": "\\boldsymbol{q}=-k\\nabla t"
+    }
+  }
+]

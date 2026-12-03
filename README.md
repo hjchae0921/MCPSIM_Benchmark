@@ -6,6 +6,8 @@ DOLFINx 0.10.0으로 푸는 유한요소 물리문제 12개의 벤치마크 데�
 |---|---|
 | `gmsh_file/<case>/model.msh` | Gmsh 메쉬 (Physical Group 포함, 좌표 단위 mm) |
 | `cards/<case>/` | HITL 카드 5장: `1_mesh.json`, `2_function_space.json`, `3_weak_form.json`, `4_boundary_conditions.json`, `5_solve.json` |
+| `cards/<case>/derived_fields.json` | 결과 보고서에서 계산할 파생량과 각 파생량의 근거식 |
+| `library/*.json` | 여섯 물리의 공통 정식화. 지배방정식, 약형식, 운동학·구성 관계 및 파라미터 정의 |
 | `reference_vtu/<case>/` | reference 해. 필드마다 `<field>.pvd`, `<field>000000.pvtu`, `<field>_p0_000000.vtu` |
 
 ## 물리문제
@@ -30,6 +32,23 @@ DOLFINx 0.10.0으로 푸는 유한요소 물리문제 12개의 벤치마크 데�
 - 초탄성 문제는 하중 단계 없이 최종 변위를 한 번에 건다.
 - 줄 가열 문제(05, 11)는 라이브러리 분류가 비선형이라 솔버 카드가 Newton(직접법 MUMPS)이다.
 - 메쉬 카드의 `path`는 이 저장소 최상위 기준 경로다.
+
+## 보고서용 파생량
+
+다음 목록은 기존 HITL 카드의 운동학·구성 관계를 바탕으로 보고서용으로 선정했다. 같은 물리의 두 문제에 같은 종류의 파생량을 적용하며 수치 계산에는 각 문제 카드의 물성과 영역 바인딩을 사용한다.
+
+| 물리 | 보고서에서 해석할 파생량 |
+|---|---|
+| 열전도 | 열유속 |
+| 선형탄성 | 미소변형률, 응력 |
+| 초탄성 | 변형구배, 국소 체적비, 기준 체적당 변형에너지, 제1 피올라–키르히호프 응력 |
+| 열탄성 | 전체 미소변형률, 열변형률, 열팽창을 반영한 응력, 열유속 |
+| 줄 가열 | 전기장, 전류밀도, 체적당 줄 발열률, 열유속 |
+| 압전 | 미소변형률, 전기장, 전기기계 결합을 반영한 응력, 전기변위 |
+
+MCPSIM Framework에서 이 데이터로 보고서를 구성할 때는 `cards/<case>/derived_fields.json`의 배열을 해당 실행의 `report_context.json`에 `derived_fields` 값으로 넣는다. 각 항목의 `name`은 저장할 필드명, `label`은 한국어 표시명, `kind`는 스칼라·벡터·텐서 구분이다. `equations`는 `3_weak_form.json`에 있는 해당 원식의 ID와 LaTeX를 연결한다. 리포터는 해석이 끝난 뒤 VTU의 미지장과 문제별 물성으로 셀 중심 파생량을 계산한다. 레퍼런스 비교 대상은 아래에 설명한 직접 미지장이다.
+
+보고서에 지배방정식을 표시할 때는 `3_weak_form.json`의 `problem.type`이 일치하는 `library/` 항목에서 `formulation.governing_equations`를 읽어 같은 보고서 컨텍스트의 `governing_equations`에 넣는다. 일반식에 포함된 하중과 경계항의 실제 적용 여부는 각 문제의 HITL 카드를 따른다.
 
 ## Reference 해
 

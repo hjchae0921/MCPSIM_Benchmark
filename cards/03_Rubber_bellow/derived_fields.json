@@ -1,0 +1,36 @@
+[
+  {
+    "name": "deformation_gradient",
+    "label": "변형구배",
+    "kind": "tensor",
+    "equations": {
+      "kinematics_794b610ab8e8": "\\mathbf F=\\mathbf I+\\nabla_0\\mathbf u,\\quad J=\\det\\mathbf F>0"
+    }
+  },
+  {
+    "name": "volume_ratio",
+    "label": "국소 체적비",
+    "kind": "scalar",
+    "equations": {
+      "kinematics_794b610ab8e8": "\\mathbf F=\\mathbf I+\\nabla_0\\mathbf u,\\quad J=\\det\\mathbf F>0"
+    }
+  },
+  {
+    "name": "strain_energy_density",
+    "label": "기준 체적당 변형에너지",
+    "kind": "scalar",
+    "equations": {
+      "kinematics_794b610ab8e8": "\\mathbf F=\\mathbf I+\\nabla_0\\mathbf u,\\quad J=\\det\\mathbf F>0",
+      "constitutive_e6c96a21c121": "\\psi=\\frac\\mu2(\\mathbf F:\\mathbf F-3)-\\mu\\ln J+\\frac\\lambda2(\\ln J)^2"
+    }
+  },
+  {
+    "name": "first_piola_kirchhoff_stress",
+    "label": "제1 피올라–키르히호프 응력",
+    "kind": "tensor",
+    "equations": {
+      "kinematics_794b610ab8e8": "\\mathbf F=\\mathbf I+\\nabla_0\\mathbf u,\\quad J=\\det\\mathbf F>0",
+      "constitutive_7acd20539734": "\\mathbf P=\\partial\\psi/\\partial\\mathbf F=\\mu(\\mathbf F-\\mathbf F^{-T})+\\lambda\\ln J\\mathbf F^{-T}"
+    }
+  }
+]

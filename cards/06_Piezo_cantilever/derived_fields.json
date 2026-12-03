@@ -1,0 +1,41 @@
+[
+  {
+    "name": "strain",
+    "label": "미소변형률",
+    "kind": "tensor",
+    "equations": {
+      "kinematics_40ace025393d": "\\varepsilon=\\operatorname{sym}\\nabla\\mathbf u,\\quad\\mathbf E=-\\nabla\\phi"
+    }
+  },
+  {
+    "name": "electric_field",
+    "label": "전기장",
+    "kind": "vector",
+    "equations": {
+      "kinematics_40ace025393d": "\\varepsilon=\\operatorname{sym}\\nabla\\mathbf u,\\quad\\mathbf E=-\\nabla\\phi"
+    }
+  },
+  {
+    "name": "stress",
+    "label": "응력",
+    "kind": "tensor",
+    "equations": {
+      "kinematics_40ace025393d": "\\varepsilon=\\operatorname{sym}\\nabla\\mathbf u,\\quad\\mathbf E=-\\nabla\\phi",
+      "kinematics_e7304d8d64a1": "\\varepsilon_V=[\\varepsilon_{xx},\\varepsilon_{yy},\\varepsilon_{zz},2\\varepsilon_{yz},2\\varepsilon_{xz},2\\varepsilon_{xy}]^T",
+      "constitutive_9a6d41508d09": "\\sigma_V=\\mathbf C\\varepsilon_V-\\mathbf e^T\\mathbf E,\\quad\\mathbf D=\\mathbf e\\varepsilon_V+\\kappa\\mathbf E",
+      "constitutive_6159621af63f": "\\mathbf C=\\begin{bmatrix}c_{11}&c_{12}&c_{13}&0&0&0\\\\c_{12}&c_{11}&c_{13}&0&0&0\\\\c_{13}&c_{13}&c_{33}&0&0&0\\\\0&0&0&c_{44}&0&0\\\\0&0&0&0&c_{44}&0\\\\0&0&0&0&0&(c_{11}-c_{12})/2\\end{bmatrix}",
+      "constitutive_b332e0b4b377": "\\mathbf e=\\begin{bmatrix}0&0&0&0&e_{15}&0\\\\0&0&0&e_{15}&0&0\\\\e_{31}&e_{31}&e_{33}&0&0&0\\end{bmatrix},\\quad\\boldsymbol\\kappa=\\kappa\\mathbf I"
+    }
+  },
+  {
+    "name": "electric_displacement",
+    "label": "전기변위",
+    "kind": "vector",
+    "equations": {
+      "kinematics_40ace025393d": "\\varepsilon=\\operatorname{sym}\\nabla\\mathbf u,\\quad\\mathbf E=-\\nabla\\phi",
+      "kinematics_e7304d8d64a1": "\\varepsilon_V=[\\varepsilon_{xx},\\varepsilon_{yy},\\varepsilon_{zz},2\\varepsilon_{yz},2\\varepsilon_{xz},2\\varepsilon_{xy}]^T",
+      "constitutive_9a6d41508d09": "\\sigma_V=\\mathbf C\\varepsilon_V-\\mathbf e^T\\mathbf E,\\quad\\mathbf D=\\mathbf e\\varepsilon_V+\\kappa\\mathbf E",
+      "constitutive_b332e0b4b377": "\\mathbf e=\\begin{bmatrix}0&0&0&0&e_{15}&0\\\\0&0&0&e_{15}&0&0\\\\e_{31}&e_{31}&e_{33}&0&0&0\\end{bmatrix},\\quad\\boldsymbol\\kappa=\\kappa\\mathbf I"
+    }
+  }
+]

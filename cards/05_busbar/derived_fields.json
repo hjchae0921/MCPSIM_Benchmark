@@ -1,0 +1,37 @@
+[
+  {
+    "name": "electric_field",
+    "label": "전기장",
+    "kind": "vector",
+    "equations": {
+      "kinematics_adad4127a09a": "\\mathbf E=-\\nabla\\phi"
+    }
+  },
+  {
+    "name": "current_density",
+    "label": "전류밀도",
+    "kind": "vector",
+    "equations": {
+      "kinematics_adad4127a09a": "\\mathbf E=-\\nabla\\phi",
+      "constitutive_e7e4e22f666c": "\\mathbf J=\\sigma_e\\mathbf E=-\\sigma_e\\nabla\\phi"
+    }
+  },
+  {
+    "name": "joule_heat_source",
+    "label": "체적당 줄 발열률",
+    "kind": "scalar",
+    "equations": {
+      "kinematics_adad4127a09a": "\\mathbf E=-\\nabla\\phi",
+      "constitutive_e7e4e22f666c": "\\mathbf J=\\sigma_e\\mathbf E=-\\sigma_e\\nabla\\phi",
+      "constitutive_3bff7efb6ae3": "Q_J=\\mathbf J\\cdot\\mathbf E=\\sigma_e\\nabla\\phi\\cdot\\nabla\\phi"
+    }
+  },
+  {
+    "name": "heat_flux",
+    "label": "열유속",
+    "kind": "vector",
+    "equations": {
+      "constitutive_63e95e103dbd": "\\mathbf q=-k\\nabla T"
+    }
+  }
+]
