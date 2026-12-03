@@ -94,12 +94,19 @@ reference 일치 여부는 모델에게 전달하거나 자가수정에 사용�
 
 reference 비교에서 온도 필드는 이름과 관계없이 `cases.json`의 `quantity`가 `temperature`인 필드를 293.15 K 상승분 기준으로 정규화한다. 예를 들어 `04_I_shaped_beam`과 `10_Flanged_shaft`의 온도 필드 이름은 라이브러리를 따라 `t`이다.
 
+## Reference VTK 파일
+
+`reference_vtu/<case>/`에는 12개 문제의 reference 해를 필드마다 VTK 파일 하나로 저장한다. 파일 이름은 카드의 필드 이름이고, DOLFINx 0.10.0의 `dolfinx.io.VTKFile.write_function`이 쓰는 형식 그대로다(`<field>.pvd`, `<field>000000.pvtu`, `<field>_p0_000000.vtu`). 혼합 공간 문제는 필드를 따로 저장하므로 `.vtu`의 점이 각 필드의 자유도 위치와 일치한다. ParaView에서 `.pvd`를 열면 된다.
+
+이 파일들은 현재 카드에서 직접 푼 해다. 12개 모두 `reference_npz`의 해와 허용오차 안에서 일치하며(`03_Rubber_bellow`는 3.4e-6, 나머지는 1e-9 이하), VTK로 저장했다 읽을 때의 손실은 1e-13 이하다. 코더가 후처리 단계에서 필드별 VTK 파일을 쓰는 방식(MCPSIM Framework)의 결과는 같은 좌표 대응과 정규화로 이 파일과 비교할 수 있다. 이 저장소의 `pipeline` 실행기는 기존처럼 배열을 받아 `reference_npz`와 비교한다.
+
 ## 구성
 
 | 경로 | 내용 |
 |---|---|
 | `gmsh_file/<case>/model.msh` | 케이스별 메쉬 원본 |
 | `reference_npz/<case>/solution.npz` | 케이스별 reference 원본 |
+| `reference_vtu/<case>/<field>.pvd` | 케이스별 reference VTK 파일 (필드마다 `.pvd`, `.pvtu`, `.vtu` 한 벌) |
 | `pipeline/inputs/cases` | 카드와 물리문제 설명 |
 | `pipeline/inputs/templates` | 개정 프롬프트 |
 | `pipeline/inputs/contexts` | Card·RAG·KG의 고정 API 문맥 |

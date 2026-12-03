@@ -36,6 +36,15 @@ def inspect(root=None, guideline=None, runtime=True):
             if hashlib.sha256(file.read_bytes()).hexdigest() != hashes[relative]:
                 raise ValueError('Input data changed: ' + relative)
         fields = spec['reference_fields']
+        # Reference VTK files: one <field>.pvd with its .pvtu and single .vtu piece per field.
+        vtu = root / spec['reference_vtu']
+        wanted = sorted(f['name'] + suffix for f in fields for suffix in ['.pvd', '000000.pvtu', '_p0_000000.vtu'])
+        if not vtu.is_dir() or sorted(p.name for p in vtu.iterdir()) != wanted:
+            raise ValueError('Reference VTK files differ from the case metadata: ' + case)
+        for name in wanted:
+            relative = spec['reference_vtu'] + '/' + name
+            if hashlib.sha256((vtu / name).read_bytes()).hexdigest() != hashes[relative]:
+                raise ValueError('Input data changed: ' + relative)
         required = {f"f{f['index']}_{part}" for f in fields for part in ['points', 'values']}
         with np.load(root / spec['reference'], allow_pickle=False) as reference:
             if not required.issubset(reference.files):
