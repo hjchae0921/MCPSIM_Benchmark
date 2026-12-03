@@ -1,4 +1,0 @@
-The attached helical heat-transfer part is made of aluminum.
-One end face is in contact with a heat source at 100°C, and the opposite end face is in contact with a cooling block maintained at 20°C.
-The remaining surfaces are insulated.
-I would like to see the steady-state temperature distribution.

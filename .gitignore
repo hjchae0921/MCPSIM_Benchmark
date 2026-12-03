@@ -1,16 +1,5 @@
-/api_keys/*
-!/api_keys/.gitignore
-!/api_keys/README.md
-/results/**
-!/results/**/
-!/results/**/.gitkeep
-!/results/.gitignore
-/pipeline/.control/
 __pycache__/
 *.py[cod]
-.env
-.env.*
-*.log
-*:Zone.Identifier
 .DS_Store
 Thumbs.db
+*:Zone.Identifier
