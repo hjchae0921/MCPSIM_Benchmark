@@ -1,9 +1,9 @@
 {
   "problem": {
-    "type": "hyperelasticity",
     "linearity": "nonlinear",
     "time_type": "steady",
     "dimension": 3,
+    "type": "hyperelasticity",
     "coupling": {
       "type": "single_physics",
       "dependencies": [
@@ -26,9 +26,6 @@
   "constitutive_parameters": [
     {
       "name": "shear_modulus",
-      "symbol": "\\mu",
-      "value": 5.0,
-      "unit": "MPa",
       "regions": [
         {
           "name": "Rubber",
@@ -37,13 +34,13 @@
             1
           ]
         }
-      ]
+      ],
+      "value": 5.0,
+      "unit": "MPa",
+      "symbol": "\\mu"
     },
     {
       "name": "first_lame_parameter",
-      "symbol": "\\lambda",
-      "value": 46.6666666667,
-      "unit": "MPa",
       "regions": [
         {
           "name": "Rubber",
@@ -52,14 +49,29 @@
             1
           ]
         }
-      ]
+      ],
+      "value": 46.6666666667,
+      "unit": "MPa",
+      "symbol": "\\lambda"
     }
   ],
   "boundary_parameters": [],
   "source_parameters": [],
   "parameter_usage": {
-    "boundary_parameters": [],
-    "source_parameters": []
+    "boundary_parameters": [
+      {
+        "name": "prescribed_nominal_traction",
+        "requirement": "not_needed",
+        "regions": []
+      }
+    ],
+    "source_parameters": [
+      {
+        "name": "body_force",
+        "requirement": "not_needed",
+        "regions": []
+      }
+    ]
   },
   "formulation": {
     "weak_form": [
@@ -68,7 +80,7 @@
         "unknown": "\\mathbf u",
         "test_function": "\\mathbf v",
         "type": "nonlinear",
-        "residual": "F(\\mathbf u;\\mathbf v)=\\int_{\\Omega_0}\\mathbf P(\\mathbf F):\\nabla_0\\mathbf v\\,dV=0",
+        "residual": "F(\\mathbf u;\\mathbf v)=\\int_{\\Omega_0}\\mathbf P(\\mathbf F):\\nabla_0\\mathbf v\\,dV-\\int_{\\Omega_0}\\mathbf B\\cdot\\mathbf v\\,dV-\\int_{\\Gamma_{0,N}}\\bar{\\mathbf T}\\cdot\\mathbf v\\,dS=0",
         "jacobian": "J(\\mathbf u;\\delta\\mathbf u,\\mathbf v)=D_\\mathbf uF[\\delta\\mathbf u]"
       }
     ],
@@ -77,7 +89,8 @@
     ],
     "constitutive": [
       "\\psi=\\frac\\mu2(\\mathbf F:\\mathbf F-3)-\\mu\\ln J+\\frac\\lambda2(\\ln J)^2",
-      "\\mathbf P=\\partial\\psi/\\partial\\mathbf F=\\mu(\\mathbf F-\\mathbf F^{-T})+\\lambda\\ln J\\mathbf F^{-T}"
+      "\\mathbf P=\\partial\\psi/\\partial\\mathbf F=\\mu(\\mathbf F-\\mathbf F^{-T})+\\lambda\\ln J\\mathbf F^{-T}",
+      "\\mathbf P\\mathbf N|_{\\Gamma_{0,N}}=\\bar{\\mathbf T}"
     ],
     "constitutive_parameters": [
       {
@@ -89,8 +102,18 @@
         "symbol": "\\lambda"
       }
     ],
-    "boundary_parameters": [],
-    "source_parameters": []
-  },
-  "quadrature_degree": 4
+    "boundary_parameters": [
+      {
+        "name": "prescribed_nominal_traction",
+        "symbol": "\\bar{\\mathbf T}",
+        "kind": "neumann"
+      }
+    ],
+    "source_parameters": [
+      {
+        "name": "body_force",
+        "symbol": "\\mathbf B"
+      }
+    ]
+  }
 }

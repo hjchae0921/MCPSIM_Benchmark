@@ -1,0 +1,88 @@
+{
+  "unknowns": [
+    {
+      "name": "electric_potential",
+      "quantity": "electric_potential",
+      "shape": []
+    },
+    {
+      "name": "temperature",
+      "quantity": "temperature",
+      "shape": []
+    }
+  ],
+  "boundary_conditions": [
+    {
+      "field": "electric_potential",
+      "components": [],
+      "region": {
+        "name": "Terminal_Left",
+        "dim": 2,
+        "tags": [
+          2
+        ]
+      },
+      "kind": "Dirichlet",
+      "parameters": {
+        "value": {
+          "value": 0.0,
+          "unit": "V"
+        }
+      }
+    },
+    {
+      "field": "electric_potential",
+      "components": [],
+      "region": {
+        "name": "Terminal_Right",
+        "dim": 2,
+        "tags": [
+          3
+        ]
+      },
+      "kind": "Dirichlet",
+      "parameters": {
+        "value": {
+          "value": 0.02,
+          "unit": "V"
+        }
+      }
+    },
+    {
+      "field": "temperature",
+      "components": [],
+      "region": {
+        "name": "Terminal_Left",
+        "dim": 2,
+        "tags": [
+          2
+        ]
+      },
+      "kind": "Dirichlet",
+      "parameters": {
+        "value": {
+          "value": 293.15,
+          "unit": "K"
+        }
+      }
+    },
+    {
+      "field": "temperature",
+      "components": [],
+      "region": {
+        "name": "Terminal_Right",
+        "dim": 2,
+        "tags": [
+          3
+        ]
+      },
+      "kind": "Dirichlet",
+      "parameters": {
+        "value": {
+          "value": 293.15,
+          "unit": "K"
+        }
+      }
+    }
+  ]
+}

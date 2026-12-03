@@ -1,9 +1,9 @@
 {
   "problem": {
-    "type": "heat_transfer",
     "linearity": "linear",
     "time_type": "steady",
     "dimension": 3,
+    "type": "steady_state_heat_transfer",
     "coupling": {
       "type": "single_physics",
       "dependencies": [
@@ -24,9 +24,6 @@
   "constitutive_parameters": [
     {
       "name": "thermal_conductivity",
-      "symbol": "k",
-      "value": 0.205,
-      "unit": "W/(mm K)",
       "regions": [
         {
           "name": "Solid",
@@ -35,55 +32,58 @@
             1
           ]
         }
-      ]
+      ],
+      "value": 0.205,
+      "unit": "W/(mm K)",
+      "symbol": "k"
     }
   ],
   "boundary_parameters": [
     {
-      "name": "outward_heat_flux",
-      "symbol": "\\bar q",
-      "value": -0.01,
-      "unit": "W/mm^2",
+      "name": "prescribed_outward_heat_flux",
       "region": {
         "name": "Base_Bottom",
         "dim": 2,
         "tags": [
           2
         ]
-      }
+      },
+      "value": -0.01,
+      "unit": "W/mm^2",
+      "symbol": "\\bar{q}_n"
     },
     {
       "name": "heat_transfer_coefficient",
-      "symbol": "h",
-      "value": 1e-05,
-      "unit": "W/(mm^2 K)",
       "region": {
         "name": "Exposed_Surface",
         "dim": 2,
         "tags": [
           3
         ]
-      }
+      },
+      "value": 1e-05,
+      "unit": "W/(mm^2 K)",
+      "symbol": "h"
     },
     {
       "name": "ambient_temperature",
-      "symbol": "T_\\infty",
-      "value": 293.15,
-      "unit": "K",
       "region": {
         "name": "Exposed_Surface",
         "dim": 2,
         "tags": [
           3
         ]
-      }
+      },
+      "value": 293.15,
+      "unit": "K",
+      "symbol": "T_\\infty"
     }
   ],
   "source_parameters": [],
   "parameter_usage": {
     "boundary_parameters": [
       {
-        "name": "outward_heat_flux",
+        "name": "prescribed_outward_heat_flux",
         "requirement": "needed",
         "regions": [
           {
@@ -122,24 +122,29 @@
         ]
       }
     ],
-    "source_parameters": []
+    "source_parameters": [
+      {
+        "name": "volumetric_heat_source",
+        "requirement": "not_needed",
+        "regions": []
+      }
+    ]
   },
   "formulation": {
     "weak_form": [
       {
         "field": "temperature",
         "unknown": "T",
-        "test_function": "w",
+        "test_function": "v",
         "type": "linear",
-        "bilinear_form": "a_T(T,w)=\\int_{\\Omega}k\\nabla T\\cdot\\nabla w\\,dV+\\int_{\\Gamma_3}hTw\\,dS",
-        "linear_form": "L_T(w)=-\\int_{\\Gamma_2}\\bar q w\\,dS+\\int_{\\Gamma_3}hT_\\infty w\\,dS"
+        "bilinear_form": "a_T(T,v)=\\int_{\\Omega} k\\,\\nabla T\\cdot\\nabla v\\,d\\Omega+\\int_{\\Gamma_R} h\\,T\\,v\\,d\\Gamma",
+        "linear_form": "L_T(v)=\\int_{\\Omega} s\\,v\\,d\\Omega-\\int_{\\Gamma_q} \\bar{q}_n\\,v\\,d\\Gamma+\\int_{\\Gamma_R} h\\,T_\\infty\\,v\\,d\\Gamma"
       }
     ],
     "kinematics": null,
     "constitutive": [
-      "\\mathbf q=-k\\nabla T",
-      "\\mathbf q\\cdot\\mathbf n|_{\\Gamma_2}=\\bar q",
-      "\\mathbf q\\cdot\\mathbf n|_{\\Gamma_3}=h(T-T_\\infty)"
+      "\\mathbf{q}=-k\\nabla T",
+      "\\mathbf{K}=k\\mathbf{I},\\qquad k>0"
     ],
     "constitutive_parameters": [
       {
@@ -149,8 +154,8 @@
     ],
     "boundary_parameters": [
       {
-        "name": "outward_heat_flux",
-        "symbol": "\\bar q",
+        "name": "prescribed_outward_heat_flux",
+        "symbol": "\\bar{q}_n",
         "kind": "neumann"
       },
       {
@@ -164,6 +169,11 @@
         "kind": "robin"
       }
     ],
-    "source_parameters": []
+    "source_parameters": [
+      {
+        "name": "volumetric_heat_source",
+        "symbol": "s"
+      }
+    ]
   }
 }

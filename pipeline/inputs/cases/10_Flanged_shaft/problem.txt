@@ -1,0 +1,4 @@
+The attached steel flanged shaft is installed in a machine.
+The flange end face is fully fixed to a support maintained at 20°C, and the opposite shaft end face is kept at 100°C by thermal contact with a hot component, without any mechanical constraint.
+Heat loss through the remaining surfaces is neglected, and no mechanical load is applied.
+I would like to observe the steady-state temperature distribution and the resulting thermal deformation.

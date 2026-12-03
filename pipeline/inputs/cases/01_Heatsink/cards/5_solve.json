@@ -1,9 +1,9 @@
 {
   "problem": {
-    "type": "heat_transfer",
     "linearity": "linear",
     "time_type": "steady",
     "dimension": 3,
+    "type": "steady_state_heat_transfer",
     "coupling": {
       "type": "single_physics",
       "dependencies": [

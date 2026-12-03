@@ -5,6 +5,12 @@
     "target_coordinate_unit": "mm",
     "dim": 3,
     "regions": {
+      "Rubber": {
+        "dim": 3,
+        "tags": [
+          1
+        ]
+      },
       "Collar_Left": {
         "dim": 2,
         "tags": [
@@ -27,12 +33,6 @@
         "dim": 2,
         "tags": [
           5
-        ]
-      },
-      "Rubber": {
-        "dim": 3,
-        "tags": [
-          1
         ]
       }
     }

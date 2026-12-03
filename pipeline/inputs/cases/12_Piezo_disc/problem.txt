@@ -1,0 +1,5 @@
+The attached disc-shaped piezoelectric ceramic actuator is used for precision positioning.
+Its bottom face is fully fixed to a rigid support.
+The bottom electrode is grounded and 10 V is applied to the top electrode.
+No mechanical loads act on the top and side surfaces, and the side surface without an electrode carries no free surface charge.
+I would like to determine the displacement caused by the piezoelectric effect and the internal electric potential distribution.

@@ -5,6 +5,7 @@
     "reference_fields": [
       {
         "name": "temperature",
+        "quantity": "temperature",
         "shape": [],
         "index": 0
       }
@@ -17,6 +18,7 @@
     "reference_fields": [
       {
         "name": "u",
+        "quantity": "displacement",
         "shape": [
           3
         ],
@@ -31,6 +33,7 @@
     "reference_fields": [
       {
         "name": "displacement",
+        "quantity": "displacement",
         "shape": [
           3
         ],
@@ -44,16 +47,18 @@
     "reference": "reference_npz/04_I_shaped_beam/solution.npz",
     "reference_fields": [
       {
-        "name": "temperature",
-        "shape": [],
-        "index": 0
-      },
-      {
-        "name": "displacement",
+        "name": "u",
+        "quantity": "displacement",
         "shape": [
           3
         ],
         "index": 1
+      },
+      {
+        "name": "t",
+        "quantity": "temperature",
+        "shape": [],
+        "index": 0
       }
     ],
     "nonlinear": false
@@ -64,11 +69,13 @@
     "reference_fields": [
       {
         "name": "electric_potential",
+        "quantity": "electric_potential",
         "shape": [],
         "index": 0
       },
       {
         "name": "temperature",
+        "quantity": "temperature",
         "shape": [],
         "index": 1
       }
@@ -81,6 +88,7 @@
     "reference_fields": [
       {
         "name": "displacement",
+        "quantity": "displacement",
         "shape": [
           3
         ],
@@ -88,6 +96,111 @@
       },
       {
         "name": "electric_potential",
+        "quantity": "electric_potential",
+        "shape": [],
+        "index": 1
+      }
+    ],
+    "nonlinear": false
+  },
+  "07_Helical_heat_exchanger": {
+    "mesh": "gmsh_file/07_Helical_heat_exchanger/model.msh",
+    "reference": "reference_npz/07_Helical_heat_exchanger/solution.npz",
+    "reference_fields": [
+      {
+        "name": "temperature",
+        "quantity": "temperature",
+        "shape": [],
+        "index": 0
+      }
+    ],
+    "nonlinear": false
+  },
+  "08_L_bracket": {
+    "mesh": "gmsh_file/08_L_bracket/model.msh",
+    "reference": "reference_npz/08_L_bracket/solution.npz",
+    "reference_fields": [
+      {
+        "name": "u",
+        "quantity": "displacement",
+        "shape": [
+          3
+        ],
+        "index": 0
+      }
+    ],
+    "nonlinear": false
+  },
+  "09_Rubber_mount": {
+    "mesh": "gmsh_file/09_Rubber_mount/model.msh",
+    "reference": "reference_npz/09_Rubber_mount/solution.npz",
+    "reference_fields": [
+      {
+        "name": "displacement",
+        "quantity": "displacement",
+        "shape": [
+          3
+        ],
+        "index": 0
+      }
+    ],
+    "nonlinear": true
+  },
+  "10_Flanged_shaft": {
+    "mesh": "gmsh_file/10_Flanged_shaft/model.msh",
+    "reference": "reference_npz/10_Flanged_shaft/solution.npz",
+    "reference_fields": [
+      {
+        "name": "u",
+        "quantity": "displacement",
+        "shape": [
+          3
+        ],
+        "index": 0
+      },
+      {
+        "name": "t",
+        "quantity": "temperature",
+        "shape": [],
+        "index": 1
+      }
+    ],
+    "nonlinear": false
+  },
+  "11_Fuse_element": {
+    "mesh": "gmsh_file/11_Fuse_element/model.msh",
+    "reference": "reference_npz/11_Fuse_element/solution.npz",
+    "reference_fields": [
+      {
+        "name": "electric_potential",
+        "quantity": "electric_potential",
+        "shape": [],
+        "index": 0
+      },
+      {
+        "name": "temperature",
+        "quantity": "temperature",
+        "shape": [],
+        "index": 1
+      }
+    ],
+    "nonlinear": false
+  },
+  "12_Piezo_disc": {
+    "mesh": "gmsh_file/12_Piezo_disc/model.msh",
+    "reference": "reference_npz/12_Piezo_disc/solution.npz",
+    "reference_fields": [
+      {
+        "name": "displacement",
+        "quantity": "displacement",
+        "shape": [
+          3
+        ],
+        "index": 0
+      },
+      {
+        "name": "electric_potential",
+        "quantity": "electric_potential",
         "shape": [],
         "index": 1
       }

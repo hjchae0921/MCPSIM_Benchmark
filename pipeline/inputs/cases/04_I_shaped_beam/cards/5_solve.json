@@ -1,31 +1,31 @@
 {
   "problem": {
-    "type": "thermoelasticity",
     "linearity": "linear",
     "time_type": "steady",
     "dimension": 3,
+    "type": "thermoelasticity",
     "coupling": {
       "type": "multi_physics_one_way",
       "dependencies": [
         {
-          "from": "temperature",
-          "to": "displacement"
+          "from": "t",
+          "to": "u"
         }
       ]
     }
   },
   "unknowns": [
     {
-      "name": "temperature",
-      "quantity": "temperature",
-      "shape": []
-    },
-    {
-      "name": "displacement",
+      "name": "u",
       "quantity": "displacement",
       "shape": [
         3
       ]
+    },
+    {
+      "name": "t",
+      "quantity": "temperature",
+      "shape": []
     }
   ],
   "solver": {

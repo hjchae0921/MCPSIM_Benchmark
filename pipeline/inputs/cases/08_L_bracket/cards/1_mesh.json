@@ -1,0 +1,34 @@
+{
+  "mesh": {
+    "path": "gmsh_file/08_L_bracket/model.msh",
+    "coordinate_unit": "mm",
+    "target_coordinate_unit": "mm",
+    "dim": 3,
+    "regions": {
+      "Bracket": {
+        "dim": 3,
+        "tags": [
+          1
+        ]
+      },
+      "Fixed_End": {
+        "dim": 2,
+        "tags": [
+          2
+        ]
+      },
+      "Free_End": {
+        "dim": 2,
+        "tags": [
+          3
+        ]
+      },
+      "Free_Surface": {
+        "dim": 2,
+        "tags": [
+          4
+        ]
+      }
+    }
+  }
+}

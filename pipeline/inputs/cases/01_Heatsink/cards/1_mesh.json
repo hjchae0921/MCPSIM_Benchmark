@@ -5,6 +5,12 @@
     "target_coordinate_unit": "mm",
     "dim": 3,
     "regions": {
+      "Solid": {
+        "dim": 3,
+        "tags": [
+          1
+        ]
+      },
       "Base_Bottom": {
         "dim": 2,
         "tags": [
@@ -15,12 +21,6 @@
         "dim": 2,
         "tags": [
           3
-        ]
-      },
-      "Solid": {
-        "dim": 3,
-        "tags": [
-          1
         ]
       }
     }

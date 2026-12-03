@@ -1,0 +1,34 @@
+{
+  "mesh": {
+    "path": "gmsh_file/11_Fuse_element/model.msh",
+    "coordinate_unit": "mm",
+    "target_coordinate_unit": "mm",
+    "dim": 3,
+    "regions": {
+      "Copper": {
+        "dim": 3,
+        "tags": [
+          1
+        ]
+      },
+      "Terminal_Left": {
+        "dim": 2,
+        "tags": [
+          2
+        ]
+      },
+      "Terminal_Right": {
+        "dim": 2,
+        "tags": [
+          3
+        ]
+      },
+      "Insulated_Surface": {
+        "dim": 2,
+        "tags": [
+          4
+        ]
+      }
+    }
+  }
+}

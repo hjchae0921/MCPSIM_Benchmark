@@ -1,0 +1,47 @@
+{
+  "unknowns": [
+    {
+      "name": "temperature",
+      "quantity": "temperature",
+      "shape": []
+    }
+  ],
+  "boundary_conditions": [
+    {
+      "field": "temperature",
+      "components": [],
+      "region": {
+        "name": "End_Hot",
+        "dim": 2,
+        "tags": [
+          2
+        ]
+      },
+      "kind": "Dirichlet",
+      "parameters": {
+        "value": {
+          "value": 373.15,
+          "unit": "K"
+        }
+      }
+    },
+    {
+      "field": "temperature",
+      "components": [],
+      "region": {
+        "name": "End_Cold",
+        "dim": 2,
+        "tags": [
+          3
+        ]
+      },
+      "kind": "Dirichlet",
+      "parameters": {
+        "value": {
+          "value": 293.15,
+          "unit": "K"
+        }
+      }
+    }
+  ]
+}

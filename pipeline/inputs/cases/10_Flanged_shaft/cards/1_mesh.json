@@ -1,0 +1,34 @@
+{
+  "mesh": {
+    "path": "gmsh_file/10_Flanged_shaft/model.msh",
+    "coordinate_unit": "mm",
+    "target_coordinate_unit": "mm",
+    "dim": 3,
+    "regions": {
+      "Shaft": {
+        "dim": 3,
+        "tags": [
+          1
+        ]
+      },
+      "Flange_End": {
+        "dim": 2,
+        "tags": [
+          2
+        ]
+      },
+      "Shaft_End": {
+        "dim": 2,
+        "tags": [
+          3
+        ]
+      },
+      "Side_Surface": {
+        "dim": 2,
+        "tags": [
+          4
+        ]
+      }
+    }
+  }
+}

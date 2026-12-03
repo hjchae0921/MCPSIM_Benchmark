@@ -5,6 +5,18 @@
     "target_coordinate_unit": "mm",
     "dim": 3,
     "regions": {
+      "Piezo_Bottom": {
+        "dim": 3,
+        "tags": [
+          1
+        ]
+      },
+      "Piezo_Top": {
+        "dim": 3,
+        "tags": [
+          2
+        ]
+      },
       "Clamp_End": {
         "dim": 2,
         "tags": [
@@ -33,18 +45,6 @@
         "dim": 2,
         "tags": [
           7
-        ]
-      },
-      "Piezo_Bottom": {
-        "dim": 3,
-        "tags": [
-          1
-        ]
-      },
-      "Piezo_Top": {
-        "dim": 3,
-        "tags": [
-          2
         ]
       }
     }

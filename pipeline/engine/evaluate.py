@@ -34,7 +34,12 @@ def compare(folder,unknowns,reference,reference_fields,nonlinear=False):
         for field in fields:
             match=[r for r in refmeta if r['name']==field['name'] and r['shape']==field['shape']]
             if len(match)!=1: raise ValueError('Reference field metadata does not match the card')
-            r=match[0];pts=arrays[f"f{field['index']}_points"];values=arrays[f"f{field['index']}_values"]
+            r=match[0]
+            declared=[u.get('quantity') for u in unknowns if u['name']==field['name']]
+            if declared and declared[0] is not None and declared[0]!=r['quantity']:
+                raise ValueError(f"Card quantity {declared[0]!r} differs from reference quantity {r['quantity']!r} for {field['name']}")
+            temperature=r['quantity']=='temperature'
+            pts=arrays[f"f{field['index']}_points"];values=arrays[f"f{field['index']}_values"]
             target=ref[f"f{r['index']}_points"];expected=ref[f"f{r['index']}_values"]
             if values.shape!=expected.shape:
                 reports[field['name']]={'status':'not_comparable','reason':'Different point count or component shape'};continue
@@ -47,11 +52,11 @@ def compare(folder,unknowns,reference,reference_fields,nonlinear=False):
             delta=actual-expected
             norm=float(np.linalg.norm(expected));absolute=float(np.linalg.norm(delta))
             relative=absolute/max(norm,1e-15)
-            # Keep the established temperature-increment normalization as well as raw relative L2.
-            scale=max(float(np.linalg.norm(expected-293.15)),1.) if field['name']=='temperature' else max(norm,1e-15)
+            # Temperature fields (by declared quantity, whatever their name) are scored on the increment above 293.15 K.
+            scale=max(float(np.linalg.norm(expected-293.15)),1.) if temperature else max(norm,1e-15)
             error=absolute/scale;tolerance=2e-3 if nonlinear else 1e-5
             reports[field['name']]={'status':'matched' if error<tolerance else 'mismatch','relative_l2':relative,
                 'normalized_error':error,'tolerance':tolerance,'maximum_absolute_error':float(np.abs(delta).max()),
-                'normalization':'temperature minus 293.15 K' if field['name']=='temperature' else 'reference L2 norm'}
+                'normalization':'temperature minus 293.15 K' if temperature else 'reference L2 norm'}
     status='matched' if all(r['status']=='matched' for r in reports.values()) else 'not_comparable' if any(r['status']=='not_comparable' for r in reports.values()) else 'mismatch'
     return {'status':status,'fields':reports,'criterion':'Reference field agreement only; no independent equilibrium or operator check'}

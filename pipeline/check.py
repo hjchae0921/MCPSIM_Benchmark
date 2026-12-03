@@ -50,7 +50,7 @@ def inspect(root=None, guideline=None, runtime=True):
                     raise ValueError('Reference arrays have nonfinite entries: ' + case)
         cards = PIPELINE / 'inputs/cases' / case / 'cards'
         card_fields = json.loads((cards / '2_function_space.json').read_text())['unknowns']
-        if [(f['name'], f['shape']) for f in card_fields] != [(f['name'], f['shape']) for f in fields]:
+        if [(f['name'], f['shape'], f['quantity']) for f in card_fields] != [(f['name'], f['shape'], f['quantity']) for f in fields]:
             raise ValueError('Card fields and reference metadata differ: ' + case)
         checked.append(case)
     measured = {}

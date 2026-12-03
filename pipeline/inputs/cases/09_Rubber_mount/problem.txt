@@ -1,0 +1,4 @@
+The attached rubber anti-vibration mount is bolted to a base through its flange, so its bottom face is fixed.
+The equipment resting on it pushes the top face straight down by 3 mm.
+Please neglect any time-dependent material behavior.
+I would like to observe the deformation.

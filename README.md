@@ -77,6 +77,23 @@ python -B pipeline/launch.py --model google/gemma-4-31b-it --case 01_Heatsink --
 Success는 reference 일치 기준이다. 실행 성공만으로 Success로 분류하지 않는다.
 reference 일치 여부는 모델에게 전달하거나 자가수정에 사용하지 않는다.
 
+## 물리문제
+
+12개 물리문제를 포함한다. 01~06은 Advanced, 07~12는 Basic이다. Basic은 같은 물리를 더 단순한 경계조건과 형상으로 구성해 DOLFINx 구현 난이도를 낮춘 문제다.
+
+| 물리 | Advanced | Basic |
+|---|---|---|
+| 열전도 | `01_Heatsink`: 바닥면 열유속, 노출면 대류 | `07_Helical_heat_exchanger`: 나선 코일 양 끝 온도 고정 |
+| 선형탄성 | `02_Tensile_specimen`: 한쪽 그립 고정, 반대쪽 x 방향 0.1 mm 변위 | `08_L_bracket`: 한 끝 고정, 자중(체적력) |
+| 초탄성(neo-Hookean) | `03_Rubber_bellow`: 한쪽 칼라 고정, 반대쪽 z 방향 −8 mm 압축 | `09_Rubber_mount`: 바닥 고정, 윗면 z 방향 −3 mm 압축 |
+| 열탄성(일방향) | `04_I_shaped_beam`: 한 끝 온도 고정, 반대 끝 열유속, 양 끝 변위 고정 | `10_Flanged_shaft`: 플랜지 끝 고정·293.15 K, 축 끝 373.15 K |
+| 줄 가열(일방향) | `05_busbar`: 구리·티타늄 볼트 두 재료, 노출면 대류 | `11_Fuse_element`: 단자 전위 0/0.02 V, 단자 온도 293.15 K |
+| 압전 | `06_Piezo_cantilever`: 반대 분극 두 층, 한 끝 고정, 전극 0/10 V | `12_Piezo_disc`: 단일 층 원판, 바닥 고정·0 V, 윗면 10 V |
+
+카드는 12개 모두 MCPSIM Framework의 HITL 흐름으로 얻을 수 있는 형식이다. 라이브러리 정식화를 확정하고 함수공간·재료·경계값·솔버를 승인한 상태를 Framework의 카드 분할(`codegen.cards.split`)로 만든 결과이며, 사용하지 않는 경계·소스 항은 `not_needed`로 표시한다. Dirichlet 조건은 성분별 항목으로 펼쳐진다. 초탄성 문제도 하중 단계 없이 최종 변위를 한 번에 걸며, reference와의 차이는 허용오차 안이다.
+
+reference 비교에서 온도 필드는 이름과 관계없이 `cases.json`의 `quantity`가 `temperature`인 필드를 293.15 K 상승분 기준으로 정규화한다. 예를 들어 `04_I_shaped_beam`과 `10_Flanged_shaft`의 온도 필드 이름은 라이브러리를 따라 `t`이다.
+
 ## 구성
 
 | 경로 | 내용 |
@@ -88,6 +105,6 @@ reference 일치 여부는 모델에게 전달하거나 자가수정에 사용�
 | `pipeline/inputs/contexts` | Card·RAG·KG의 고정 API 문맥 |
 | `pipeline/engine` | API 기록, 실행, 후처리와 reference 비교 |
 
-`03_Rubber_bellow`는 사용자가 지정한 폴더 이름이다. 데이터와 물리 카드는 기존 초탄성 rubber_bushing 원본을 사용한다.
+`03_Rubber_bellow`는 사용자가 지정한 폴더 이름이다. 메쉬와 reference는 기존 초탄성 rubber_bushing 원본을 사용하고, 카드는 HITL 형식으로 다시 만들었다.
 카드의 메쉬 경로는 실행 시 이 저장소의 실제 경로로 연결한다.
 로그·reasoning·코드 내용은 그대로 저장하며 문자열 차단이나 실험 식별자 삭제 필터는 사용하지 않는다.

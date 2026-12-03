@@ -1,9 +1,9 @@
 {
   "problem": {
-    "type": "hyperelasticity",
     "linearity": "nonlinear",
     "time_type": "steady",
     "dimension": 3,
+    "type": "hyperelasticity",
     "coupling": {
       "type": "single_physics",
       "dependencies": [
@@ -44,24 +44,5 @@
       },
       "options": []
     }
-  },
-  "initial_conditions": [
-    {
-      "target": "displacement",
-      "value": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "unit": "mm"
-    }
-  ],
-  "load_steps": {
-    "count": 16,
-    "parameter": "compression_fraction",
-    "start": 0.0,
-    "end": 1.0,
-    "boundary_values": "u_z|_{\\Gamma_3}=-8\\,\\mathrm{mm}\\,\\times compression_fraction"
-  },
-  "quadrature_degree": 4
+  }
 }

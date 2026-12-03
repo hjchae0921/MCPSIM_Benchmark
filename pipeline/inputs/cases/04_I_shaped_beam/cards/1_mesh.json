@@ -5,6 +5,12 @@
     "target_coordinate_unit": "mm",
     "dim": 3,
     "regions": {
+      "Beam": {
+        "dim": 3,
+        "tags": [
+          1
+        ]
+      },
       "End_Left": {
         "dim": 2,
         "tags": [
@@ -33,12 +39,6 @@
         "dim": 2,
         "tags": [
           6
-        ]
-      },
-      "Beam": {
-        "dim": 3,
-        "tags": [
-          1
         ]
       }
     }

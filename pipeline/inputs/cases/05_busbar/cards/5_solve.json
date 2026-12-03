@@ -1,9 +1,9 @@
 {
   "problem": {
-    "type": "joule_heating",
     "linearity": "nonlinear",
     "time_type": "steady",
     "dimension": 3,
+    "type": "joule_heating",
     "coupling": {
       "type": "multi_physics_one_way",
       "dependencies": [
@@ -43,12 +43,5 @@
       ]
     },
     "nonlinear": null
-  },
-  "coupled_calculation": {
-    "method": "sequential",
-    "order": [
-      "electric_potential",
-      "temperature"
-    ]
   }
 }

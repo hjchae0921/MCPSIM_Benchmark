@@ -1,0 +1,34 @@
+{
+  "mesh": {
+    "path": "gmsh_file/12_Piezo_disc/model.msh",
+    "coordinate_unit": "mm",
+    "target_coordinate_unit": "mm",
+    "dim": 3,
+    "regions": {
+      "Piezo": {
+        "dim": 3,
+        "tags": [
+          1
+        ]
+      },
+      "Electrode_Bottom": {
+        "dim": 2,
+        "tags": [
+          2
+        ]
+      },
+      "Electrode_Top": {
+        "dim": 2,
+        "tags": [
+          3
+        ]
+      },
+      "Side_Surface": {
+        "dim": 2,
+        "tags": [
+          4
+        ]
+      }
+    }
+  }
+}

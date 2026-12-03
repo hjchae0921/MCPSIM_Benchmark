@@ -1,0 +1,44 @@
+{
+  "problem": {
+    "linearity": "linear",
+    "time_type": "steady",
+    "dimension": 3,
+    "type": "thermoelasticity",
+    "coupling": {
+      "type": "multi_physics_one_way",
+      "dependencies": [
+        {
+          "from": "t",
+          "to": "u"
+        }
+      ]
+    }
+  },
+  "unknowns": [
+    {
+      "name": "u",
+      "quantity": "displacement",
+      "shape": [
+        3
+      ]
+    },
+    {
+      "name": "t",
+      "quantity": "temperature",
+      "shape": []
+    }
+  ],
+  "solver": {
+    "linear": {
+      "type": "direct",
+      "ksp_type": "preonly",
+      "pc_type": "lu",
+      "factor_solver": "mumps",
+      "rtol": null,
+      "atol": null,
+      "max_iterations": null,
+      "options": []
+    },
+    "nonlinear": null
+  }
+}

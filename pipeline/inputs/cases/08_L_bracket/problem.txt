@@ -1,0 +1,3 @@
+The attached steel L-shaped bracket is mounted with the end face of its vertical leg fixed to a rigid support.
+The bracket carries only its own weight, which acts downward.
+I would like to observe the resulting deformation.

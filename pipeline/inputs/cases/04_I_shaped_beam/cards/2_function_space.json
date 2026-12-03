@@ -1,20 +1,20 @@
 {
   "unknowns": [
     {
-      "name": "temperature",
-      "quantity": "temperature",
-      "shape": [],
+      "name": "u",
+      "quantity": "displacement",
+      "shape": [
+        3
+      ],
       "function_space": {
         "family": "Lagrange",
         "degree": 1
       }
     },
     {
-      "name": "displacement",
-      "quantity": "displacement",
-      "shape": [
-        3
-      ],
+      "name": "t",
+      "quantity": "temperature",
+      "shape": [],
       "function_space": {
         "family": "Lagrange",
         "degree": 1

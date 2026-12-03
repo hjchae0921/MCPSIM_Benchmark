@@ -1,9 +1,9 @@
 {
   "problem": {
-    "type": "piezoelectricity",
     "linearity": "linear",
     "time_type": "steady",
     "dimension": 3,
+    "type": "piezoelectricity",
     "coupling": {
       "type": "multi_physics_fully_coupled",
       "dependencies": [

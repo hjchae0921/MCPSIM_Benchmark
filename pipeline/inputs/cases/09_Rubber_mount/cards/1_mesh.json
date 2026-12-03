@@ -1,0 +1,34 @@
+{
+  "mesh": {
+    "path": "gmsh_file/09_Rubber_mount/model.msh",
+    "coordinate_unit": "mm",
+    "target_coordinate_unit": "mm",
+    "dim": 3,
+    "regions": {
+      "Rubber": {
+        "dim": 3,
+        "tags": [
+          1
+        ]
+      },
+      "Base_Bottom": {
+        "dim": 2,
+        "tags": [
+          2
+        ]
+      },
+      "Top_Face": {
+        "dim": 2,
+        "tags": [
+          3
+        ]
+      },
+      "Free_Surface": {
+        "dim": 2,
+        "tags": [
+          4
+        ]
+      }
+    }
+  }
+}

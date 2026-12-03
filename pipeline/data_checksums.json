@@ -5,10 +5,22 @@
   "gmsh_file/04_I_shaped_beam/model.msh": "7dafd370f798c07d194e91c7b7188b7cb659e150b8197cc34f0dd9eece6d5d0f",
   "gmsh_file/05_busbar/model.msh": "04241b1343afc17a6f038f4f16a2c629e4f427fc79ad7bc8cffc574a5ea4323a",
   "gmsh_file/06_Piezo_cantilever/model.msh": "ae8e55c39b18383c7b3709362cf6253cca4205769a462572257bfa90c616fd6d",
+  "gmsh_file/07_Helical_heat_exchanger/model.msh": "4d2e28235182bd567377db969c8a34ca138cbfb4c77b3c3797b4405a729c5498",
+  "gmsh_file/08_L_bracket/model.msh": "6dd3adea7be581e604399e7d46938525d99d68e5de2338a63c2b14a050d60e95",
+  "gmsh_file/09_Rubber_mount/model.msh": "adfbb45349aa4abd93bbf035ca6230699170c639c4fbbb39da005003de37d3ee",
+  "gmsh_file/10_Flanged_shaft/model.msh": "d8d15f9cad2fb1949fa4b618de5ee580dcb7643f0db8d10e49070ebb2714a0bd",
+  "gmsh_file/11_Fuse_element/model.msh": "ffaed44b1a0976311cf44059704bf8a9b531d15eb49c757388cd2f75c65f2456",
+  "gmsh_file/12_Piezo_disc/model.msh": "304ef638f135129323f65b6cc3f257b398e3430fa39d275011b7ded37468a413",
   "reference_npz/01_Heatsink/solution.npz": "5c962717a441e10bee5b9b31bb20a816440e596be65c145e672be1abe5e51851",
   "reference_npz/02_Tensile_specimen/solution.npz": "b81ba1302d5a98c163f1bc7b3fea8c27cb4cef9e53db6bcdd7332f04546e2a60",
   "reference_npz/03_Rubber_bellow/solution.npz": "408aa2d2762769b565d554f3ac4f770de3444c2058a8f51a9a17abeaea8ebe36",
   "reference_npz/04_I_shaped_beam/solution.npz": "a55edd9b6fd8eebaa627308e2e53f44797f73400fe44c3d7e48b006ca53ad5dd",
   "reference_npz/05_busbar/solution.npz": "e3f375f5f0c4fc8774e2437c94f1f2242c44b90618134bc799e94add2c84ea7c",
-  "reference_npz/06_Piezo_cantilever/solution.npz": "189b451d1b0654adef3cab0c24c6867cb0a5f832f02c85b2cf622ce1246f05e3"
+  "reference_npz/06_Piezo_cantilever/solution.npz": "189b451d1b0654adef3cab0c24c6867cb0a5f832f02c85b2cf622ce1246f05e3",
+  "reference_npz/07_Helical_heat_exchanger/solution.npz": "f9e91b96c381e01c07953ec5efcd00f6e4a248a21b226a2ce736452955ca9c10",
+  "reference_npz/08_L_bracket/solution.npz": "71b70e4fd6375a28583cbe13bd8c16aa70ca3858352523bc9ab14743ccad9adb",
+  "reference_npz/09_Rubber_mount/solution.npz": "dc7cd02217f9bd923552454b58d353611144137164bb68cac29e6216c02066e4",
+  "reference_npz/10_Flanged_shaft/solution.npz": "67dff2ec7a5cd31f759c3942495e4cc88679d7cb4e2e162921700b184a1021d5",
+  "reference_npz/11_Fuse_element/solution.npz": "6062615837a023c84692d45849962dab52384b0cd08fc4a98639ce699f1e3da1",
+  "reference_npz/12_Piezo_disc/solution.npz": "3271d1403bbd58381693d760a03d9c4cfb62b482db44db8c0bdd415d03528dab"
 }

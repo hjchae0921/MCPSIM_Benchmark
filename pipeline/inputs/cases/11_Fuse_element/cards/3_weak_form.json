@@ -1,0 +1,162 @@
+{
+  "problem": {
+    "linearity": "nonlinear",
+    "time_type": "steady",
+    "dimension": 3,
+    "type": "joule_heating",
+    "coupling": {
+      "type": "multi_physics_one_way",
+      "dependencies": [
+        {
+          "from": "electric_potential",
+          "to": "temperature"
+        }
+      ]
+    }
+  },
+  "unknowns": [
+    {
+      "name": "electric_potential",
+      "quantity": "electric_potential",
+      "shape": []
+    },
+    {
+      "name": "temperature",
+      "quantity": "temperature",
+      "shape": []
+    }
+  ],
+  "constitutive_parameters": [
+    {
+      "name": "electrical_conductivity",
+      "regions": [
+        {
+          "name": "Copper",
+          "dim": 3,
+          "tags": [
+            1
+          ]
+        }
+      ],
+      "value": 58000.0,
+      "unit": "S/mm",
+      "symbol": "\\sigma_e"
+    },
+    {
+      "name": "thermal_conductivity",
+      "regions": [
+        {
+          "name": "Copper",
+          "dim": 3,
+          "tags": [
+            1
+          ]
+        }
+      ],
+      "value": 0.4,
+      "unit": "W/(mm K)",
+      "symbol": "k"
+    }
+  ],
+  "boundary_parameters": [],
+  "source_parameters": [],
+  "parameter_usage": {
+    "boundary_parameters": [
+      {
+        "name": "prescribed_outward_current_density",
+        "requirement": "not_needed",
+        "regions": []
+      },
+      {
+        "name": "prescribed_outward_heat_flux",
+        "requirement": "not_needed",
+        "regions": []
+      },
+      {
+        "name": "heat_transfer_coefficient",
+        "requirement": "not_needed",
+        "regions": []
+      },
+      {
+        "name": "ambient_temperature",
+        "requirement": "not_needed",
+        "regions": []
+      }
+    ],
+    "source_parameters": [
+      {
+        "name": "volumetric_heat_source",
+        "requirement": "not_needed",
+        "regions": []
+      }
+    ]
+  },
+  "formulation": {
+    "weak_form": [
+      {
+        "field": "electric_potential",
+        "unknown": "\\phi",
+        "test_function": "\\eta",
+        "type": "linear",
+        "bilinear_form": "a_\\phi(\\phi,\\eta)=\\int_\\Omega\\sigma_e\\nabla\\phi\\cdot\\nabla\\eta\\,dV",
+        "linear_form": "L_\\phi(\\eta)=-\\int_{\\Gamma_{\\phi,N}}\\bar j\\eta\\,dS"
+      },
+      {
+        "field": "temperature",
+        "unknown": "T",
+        "test_function": "w",
+        "type": "linear",
+        "bilinear_form": "a_T(T,w)=\\int_\\Omega k\\nabla T\\cdot\\nabla w\\,dV+\\int_{\\Gamma_{T,R}}hTw\\,dS",
+        "linear_form": "L_T(w;\\phi)=\\int_\\Omega\\sigma_e(\\nabla\\phi\\cdot\\nabla\\phi)w\\,dV+\\int_\\Omega Qw\\,dV-\\int_{\\Gamma_{T,N}}\\bar qw\\,dS+\\int_{\\Gamma_{T,R}}hT_\\infty w\\,dS"
+      }
+    ],
+    "kinematics": [
+      "\\mathbf E=-\\nabla\\phi"
+    ],
+    "constitutive": [
+      "\\mathbf J=\\sigma_e\\mathbf E=-\\sigma_e\\nabla\\phi",
+      "\\mathbf q=-k\\nabla T",
+      "Q_J=\\mathbf J\\cdot\\mathbf E=\\sigma_e\\nabla\\phi\\cdot\\nabla\\phi",
+      "\\nabla\\cdot\\mathbf J=0,\\qquad\\nabla\\cdot\\mathbf q=Q_J+Q",
+      "\\mathbf J\\cdot\\mathbf n|_{\\Gamma_{\\phi,N}}=\\bar j,\\qquad\\mathbf q\\cdot\\mathbf n|_{\\Gamma_{T,N}}=\\bar q,\\qquad\\mathbf q\\cdot\\mathbf n|_{\\Gamma_{T,R}}=h(T-T_\\infty)"
+    ],
+    "constitutive_parameters": [
+      {
+        "name": "electrical_conductivity",
+        "symbol": "\\sigma_e"
+      },
+      {
+        "name": "thermal_conductivity",
+        "symbol": "k"
+      }
+    ],
+    "boundary_parameters": [
+      {
+        "name": "prescribed_outward_current_density",
+        "symbol": "\\bar j",
+        "kind": "neumann"
+      },
+      {
+        "name": "prescribed_outward_heat_flux",
+        "symbol": "\\bar q",
+        "kind": "neumann"
+      },
+      {
+        "name": "heat_transfer_coefficient",
+        "symbol": "h",
+        "kind": "robin"
+      },
+      {
+        "name": "ambient_temperature",
+        "symbol": "T_\\infty",
+        "kind": "robin"
+      }
+    ],
+    "source_parameters": [
+      {
+        "name": "volumetric_heat_source",
+        "symbol": "Q"
+      }
+    ]
+  }
+}

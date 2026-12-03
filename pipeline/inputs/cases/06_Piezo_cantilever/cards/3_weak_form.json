@@ -1,9 +1,9 @@
 {
   "problem": {
-    "type": "piezoelectricity",
     "linearity": "linear",
     "time_type": "steady",
     "dimension": 3,
+    "type": "piezoelectricity",
     "coupling": {
       "type": "multi_physics_fully_coupled",
       "dependencies": [
@@ -35,9 +35,6 @@
   "constitutive_parameters": [
     {
       "name": "c11",
-      "symbol": "c_{11}",
-      "value": 126000.0,
-      "unit": "MPa",
       "regions": [
         {
           "name": "Piezo_Bottom",
@@ -53,13 +50,13 @@
             2
           ]
         }
-      ]
+      ],
+      "value": 126000.0,
+      "unit": "MPa",
+      "symbol": "c_{11}"
     },
     {
       "name": "c12",
-      "symbol": "c_{12}",
-      "value": 79500.0,
-      "unit": "MPa",
       "regions": [
         {
           "name": "Piezo_Bottom",
@@ -75,13 +72,13 @@
             2
           ]
         }
-      ]
+      ],
+      "value": 79500.0,
+      "unit": "MPa",
+      "symbol": "c_{12}"
     },
     {
       "name": "c13",
-      "symbol": "c_{13}",
-      "value": 84100.0,
-      "unit": "MPa",
       "regions": [
         {
           "name": "Piezo_Bottom",
@@ -97,13 +94,13 @@
             2
           ]
         }
-      ]
+      ],
+      "value": 84100.0,
+      "unit": "MPa",
+      "symbol": "c_{13}"
     },
     {
       "name": "c33",
-      "symbol": "c_{33}",
-      "value": 117000.0,
-      "unit": "MPa",
       "regions": [
         {
           "name": "Piezo_Bottom",
@@ -119,13 +116,13 @@
             2
           ]
         }
-      ]
+      ],
+      "value": 117000.0,
+      "unit": "MPa",
+      "symbol": "c_{33}"
     },
     {
       "name": "c44",
-      "symbol": "c_{44}",
-      "value": 23000.0,
-      "unit": "MPa",
       "regions": [
         {
           "name": "Piezo_Bottom",
@@ -141,28 +138,28 @@
             2
           ]
         }
-      ]
+      ],
+      "value": 23000.0,
+      "unit": "MPa",
+      "symbol": "c_{44}"
     },
     {
       "name": "e31",
-      "symbol": "e_{31}",
+      "regions": [
+        {
+          "name": "Piezo_Bottom",
+          "dim": 3,
+          "tags": [
+            1
+          ]
+        }
+      ],
       "value": -0.00662281185,
       "unit": "mC/mm^2",
-      "regions": [
-        {
-          "name": "Piezo_Bottom",
-          "dim": 3,
-          "tags": [
-            1
-          ]
-        }
-      ]
+      "symbol": "e_{31}"
     },
     {
       "name": "e33",
-      "symbol": "e_{33}",
-      "value": 0.02324031303,
-      "unit": "mC/mm^2",
       "regions": [
         {
           "name": "Piezo_Bottom",
@@ -171,13 +168,13 @@
             1
           ]
         }
-      ]
+      ],
+      "value": 0.02324031303,
+      "unit": "mC/mm^2",
+      "symbol": "e_{33}"
     },
     {
       "name": "e15",
-      "symbol": "e_{15}",
-      "value": 0.0170344828,
-      "unit": "mC/mm^2",
       "regions": [
         {
           "name": "Piezo_Bottom",
@@ -186,13 +183,13 @@
             1
           ]
         }
-      ]
+      ],
+      "value": 0.0170344828,
+      "unit": "mC/mm^2",
+      "symbol": "e_{15}"
     },
     {
       "name": "e31",
-      "symbol": "e_{31}",
-      "value": 0.00662281185,
-      "unit": "mC/mm^2",
       "regions": [
         {
           "name": "Piezo_Top",
@@ -201,13 +198,13 @@
             2
           ]
         }
-      ]
+      ],
+      "value": 0.00662281185,
+      "unit": "mC/mm^2",
+      "symbol": "e_{31}"
     },
     {
       "name": "e33",
-      "symbol": "e_{33}",
-      "value": -0.02324031303,
-      "unit": "mC/mm^2",
       "regions": [
         {
           "name": "Piezo_Top",
@@ -216,13 +213,13 @@
             2
           ]
         }
-      ]
+      ],
+      "value": -0.02324031303,
+      "unit": "mC/mm^2",
+      "symbol": "e_{33}"
     },
     {
       "name": "e15",
-      "symbol": "e_{15}",
-      "value": -0.0170344828,
-      "unit": "mC/mm^2",
       "regions": [
         {
           "name": "Piezo_Top",
@@ -231,13 +228,13 @@
             2
           ]
         }
-      ]
+      ],
+      "value": -0.0170344828,
+      "unit": "mC/mm^2",
+      "symbol": "e_{15}"
     },
     {
       "name": "permittivity",
-      "symbol": "\\kappa",
-      "value": 1.2692793479e-08,
-      "unit": "mC/(V mm)",
       "regions": [
         {
           "name": "Piezo_Bottom",
@@ -253,14 +250,39 @@
             2
           ]
         }
-      ]
+      ],
+      "value": 1.2692793479e-08,
+      "unit": "mC/(V mm)",
+      "symbol": "\\kappa"
     }
   ],
   "boundary_parameters": [],
   "source_parameters": [],
   "parameter_usage": {
-    "boundary_parameters": [],
-    "source_parameters": []
+    "boundary_parameters": [
+      {
+        "name": "prescribed_traction",
+        "requirement": "not_needed",
+        "regions": []
+      },
+      {
+        "name": "prescribed_outward_electric_displacement",
+        "requirement": "not_needed",
+        "regions": []
+      }
+    ],
+    "source_parameters": [
+      {
+        "name": "body_force",
+        "requirement": "not_needed",
+        "regions": []
+      },
+      {
+        "name": "free_charge_density",
+        "requirement": "not_needed",
+        "regions": []
+      }
+    ]
   },
   "formulation": {
     "weak_form": [
@@ -270,7 +292,7 @@
         "test_function": "\\mathbf v",
         "type": "linear",
         "bilinear_form": "a_u((\\mathbf u,\\phi),\\mathbf v)=\\int_\\Omega\\varepsilon(\\mathbf v):[\\mathbb C:\\varepsilon(\\mathbf u)+\\mathbf e^T\\nabla\\phi]\\,dV",
-        "linear_form": "L_u(\\mathbf v)=\\int_\\Omega\\mathbf 0\\cdot\\mathbf v\\,dV"
+        "linear_form": "L_u(\\mathbf v)=\\int_\\Omega\\mathbf b\\cdot\\mathbf v\\,dV+\\int_{\\Gamma_{u,N}}\\bar{\\mathbf t}\\cdot\\mathbf v\\,dS"
       },
       {
         "field": "electric_potential",
@@ -278,7 +300,7 @@
         "test_function": "\\eta",
         "type": "linear",
         "bilinear_form": "a_\\phi((\\mathbf u,\\phi),\\eta)=\\int_\\Omega\\nabla\\eta\\cdot[\\mathbf e:\\varepsilon(\\mathbf u)-\\kappa\\nabla\\phi]\\,dV",
-        "linear_form": "L_\\phi(\\eta)=\\int_\\Omega 0\\eta\\,dV"
+        "linear_form": "L_\\phi(\\eta)=\\int_{\\Gamma_{\\phi,N}}\\bar d_n\\eta\\,dS-\\int_\\Omega\\rho_f\\eta\\,dV"
       }
     ],
     "kinematics": [
@@ -289,7 +311,8 @@
       "\\sigma_V=\\mathbf C\\varepsilon_V-\\mathbf e^T\\mathbf E,\\quad\\mathbf D=\\mathbf e\\varepsilon_V+\\kappa\\mathbf E",
       "\\mathbf C=\\begin{bmatrix}c_{11}&c_{12}&c_{13}&0&0&0\\\\c_{12}&c_{11}&c_{13}&0&0&0\\\\c_{13}&c_{13}&c_{33}&0&0&0\\\\0&0&0&c_{44}&0&0\\\\0&0&0&0&c_{44}&0\\\\0&0&0&0&0&(c_{11}-c_{12})/2\\end{bmatrix}",
       "\\mathbf e=\\begin{bmatrix}0&0&0&0&e_{15}&0\\\\0&0&0&e_{15}&0&0\\\\e_{31}&e_{31}&e_{33}&0&0&0\\end{bmatrix},\\quad\\boldsymbol\\kappa=\\kappa\\mathbf I",
-      "1\\ \\mathrm{mC}\\,\\mathrm V=1\\ \\mathrm N\\,\\mathrm{mm}"
+      "1\\ \\mathrm{mC}\\,\\mathrm V=1\\ \\mathrm N\\,\\mathrm{mm}",
+      "\\boldsymbol\\sigma\\mathbf n|_{\\Gamma_{u,N}}=\\bar{\\mathbf t},\\quad\\mathbf D\\cdot\\mathbf n|_{\\Gamma_{\\phi,N}}=\\bar d_n,\\quad\\nabla\\cdot\\mathbf D=\\rho_f"
     ],
     "constitutive_parameters": [
       {
@@ -329,7 +352,27 @@
         "symbol": "\\kappa"
       }
     ],
-    "boundary_parameters": [],
-    "source_parameters": []
+    "boundary_parameters": [
+      {
+        "name": "prescribed_traction",
+        "symbol": "\\bar{\\mathbf t}",
+        "kind": "neumann"
+      },
+      {
+        "name": "prescribed_outward_electric_displacement",
+        "symbol": "\\bar d_n",
+        "kind": "neumann"
+      }
+    ],
+    "source_parameters": [
+      {
+        "name": "body_force",
+        "symbol": "\\mathbf b"
+      },
+      {
+        "name": "free_charge_density",
+        "symbol": "\\rho_f"
+      }
+    ]
   }
 }
