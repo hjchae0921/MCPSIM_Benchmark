@@ -1,7 +1,7 @@
 [
   {
     "name": "strain",
-    "label": "전체 미소변형률",
+    "label": "Total infinitesimal strain",
     "kind": "tensor",
     "equations": {
       "kinematics_c748da232951": "\\boldsymbol{\\varepsilon}(\\boldsymbol{u})=\\operatorname{sym}\\nabla\\boldsymbol{u}=\\frac{1}{2}\\left(\\nabla\\boldsymbol{u}+\\nabla\\boldsymbol{u}^{T}\\right)"
@@ -9,7 +9,7 @@
   },
   {
     "name": "thermal_strain",
-    "label": "열변형률",
+    "label": "Thermal strain",
     "kind": "tensor",
     "equations": {
       "constitutive_b74b46b48479": "\\boldsymbol{\\varepsilon}^{\\mathrm{th}}=\\alpha\\left(t-t_0\\right)\\mathbf{I}"
@@ -17,7 +17,7 @@
   },
   {
     "name": "stress",
-    "label": "응력",
+    "label": "Stress",
     "kind": "tensor",
     "equations": {
       "kinematics_c748da232951": "\\boldsymbol{\\varepsilon}(\\boldsymbol{u})=\\operatorname{sym}\\nabla\\boldsymbol{u}=\\frac{1}{2}\\left(\\nabla\\boldsymbol{u}+\\nabla\\boldsymbol{u}^{T}\\right)",
@@ -28,7 +28,7 @@
   },
   {
     "name": "heat_flux",
-    "label": "열유속",
+    "label": "Heat flux",
     "kind": "vector",
     "equations": {
       "constitutive_4128bc6657c1": "\\boldsymbol{q}=-k\\nabla t"

@@ -1,7 +1,7 @@
 [
   {
     "name": "heat_flux",
-    "label": "열유속",
+    "label": "Heat flux",
     "kind": "vector",
     "equations": {
       "constitutive_2a86ae1e97b6": "\\mathbf{q}=-k\\nabla T"
