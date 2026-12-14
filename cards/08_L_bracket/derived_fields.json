@@ -1,7 +1,7 @@
 [
   {
     "name": "strain",
-    "label": "미소변형률",
+    "label": "Infinitesimal strain",
     "kind": "tensor",
     "equations": {
       "kinematics_8b301b3bc7a3": "\\boldsymbol{\\varepsilon}(\\mathbf{u})=\\frac{1}{2}\\left(\\nabla\\mathbf{u}+\\nabla\\mathbf{u}^{T}\\right)"
@@ -9,7 +9,7 @@
   },
   {
     "name": "stress",
-    "label": "응력",
+    "label": "Stress",
     "kind": "tensor",
     "equations": {
       "kinematics_8b301b3bc7a3": "\\boldsymbol{\\varepsilon}(\\mathbf{u})=\\frac{1}{2}\\left(\\nabla\\mathbf{u}+\\nabla\\mathbf{u}^{T}\\right)",

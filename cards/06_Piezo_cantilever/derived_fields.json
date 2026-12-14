@@ -1,7 +1,7 @@
 [
   {
     "name": "strain",
-    "label": "미소변형률",
+    "label": "Infinitesimal strain",
     "kind": "tensor",
     "equations": {
       "kinematics_40ace025393d": "\\varepsilon=\\operatorname{sym}\\nabla\\mathbf u,\\quad\\mathbf E=-\\nabla\\phi"
@@ -9,7 +9,7 @@
   },
   {
     "name": "electric_field",
-    "label": "전기장",
+    "label": "Electric field",
     "kind": "vector",
     "equations": {
       "kinematics_40ace025393d": "\\varepsilon=\\operatorname{sym}\\nabla\\mathbf u,\\quad\\mathbf E=-\\nabla\\phi"
@@ -17,7 +17,7 @@
   },
   {
     "name": "stress",
-    "label": "응력",
+    "label": "Stress",
     "kind": "tensor",
     "equations": {
       "kinematics_40ace025393d": "\\varepsilon=\\operatorname{sym}\\nabla\\mathbf u,\\quad\\mathbf E=-\\nabla\\phi",
@@ -30,7 +30,7 @@
   },
   {
     "name": "electric_displacement",
-    "label": "전기변위",
+    "label": "Electric displacement",
     "kind": "vector",
     "equations": {
       "kinematics_40ace025393d": "\\varepsilon=\\operatorname{sym}\\nabla\\mathbf u,\\quad\\mathbf E=-\\nabla\\phi",

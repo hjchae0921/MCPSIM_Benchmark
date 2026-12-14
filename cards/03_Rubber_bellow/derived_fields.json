@@ -1,7 +1,7 @@
 [
   {
     "name": "deformation_gradient",
-    "label": "변형구배",
+    "label": "Deformation gradient",
     "kind": "tensor",
     "equations": {
       "kinematics_794b610ab8e8": "\\mathbf F=\\mathbf I+\\nabla_0\\mathbf u,\\quad J=\\det\\mathbf F>0"
@@ -9,7 +9,7 @@
   },
   {
     "name": "volume_ratio",
-    "label": "국소 체적비",
+    "label": "Local volume ratio",
     "kind": "scalar",
     "equations": {
       "kinematics_794b610ab8e8": "\\mathbf F=\\mathbf I+\\nabla_0\\mathbf u,\\quad J=\\det\\mathbf F>0"
@@ -17,7 +17,7 @@
   },
   {
     "name": "strain_energy_density",
-    "label": "기준 체적당 변형에너지",
+    "label": "Strain energy per unit reference volume",
     "kind": "scalar",
     "equations": {
       "kinematics_794b610ab8e8": "\\mathbf F=\\mathbf I+\\nabla_0\\mathbf u,\\quad J=\\det\\mathbf F>0",
@@ -26,7 +26,7 @@
   },
   {
     "name": "first_piola_kirchhoff_stress",
-    "label": "제1 피올라–키르히호프 응력",
+    "label": "First Piola–Kirchhoff stress",
     "kind": "tensor",
     "equations": {
       "kinematics_794b610ab8e8": "\\mathbf F=\\mathbf I+\\nabla_0\\mathbf u,\\quad J=\\det\\mathbf F>0",
